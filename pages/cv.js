@@ -140,9 +140,17 @@ const css = `
   .pub-ar{margin-top:0;}
 }
 @media print{
-  .cv-tools,.cv-toc,.pub-links,.sec-ic{display:none !important;}
-  .cv{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;}
+  html,body,main{background:#fff !important;}
+  main article{opacity:1 !important;transform:none !important;}
+  .site-nav,.site-footer,.net-bg,.cv-tools,.cv-toc,.pub-links,.sec-ic{display:none !important;}
+  main{min-height:0 !important;padding:0 !important;}
+  main > .chakra-container{padding:0 !important;margin:0 !important;max-width:none !important;width:100% !important;}
+  .cv{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
+  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:11mm 17mm;}
+  .pub{margin:0 0 6pt;padding:0;}
   .pub,.line{break-inside:avoid;}
+  .sec-label{break-after:avoid;}
+  .cv a{color:var(--link);}
 }
 `
 
@@ -245,6 +253,10 @@ const sections = [
 const CV = () => {
   const [view, setView] = useState('full')
   const [active, setActive] = useState(sections[0][0])
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('view')
+    if (v === 'short' || v === 'full') setView(v)
+  }, [])
   const full = view === 'full'
   const { lang } = useLang()
   // Chinese when the site is in Chinese; anything without a translation,
@@ -277,6 +289,13 @@ const CV = () => {
         <link rel="preconnect" href="https://cdn.jsdelivr.net" />
       </Head>
       <style dangerouslySetInnerHTML={{ __html: css }} />
+      <style
+        dangerouslySetInnerHTML={{
+          __html: full
+            ? '@page{size:A4;margin:15mm 18mm;}'
+            : '@page{size:A4;margin:0;}'
+        }}
+      />
       <div className="cvp">
         <div className="cv-tools">
           <div className="cv-switch" data-view={view} role="group">
@@ -298,7 +317,7 @@ const CV = () => {
           </div>
           <a
             className="cv-btn"
-            href={full ? cv.pdf.full : cv.pdf.short}
+            href={(cv.pdf[lang] || cv.pdf.en)[full ? 'full' : 'short']}
             target="_blank"
             rel="noopener noreferrer"
           >

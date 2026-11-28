@@ -133,19 +133,25 @@ const Home = () => {
                   medical vision-language models and multi-agent systems.
                 </p>
                 <p>
-                  A finding should{' '}
-                  <In href="/works/grounding-reasoning/">depend on the scan</In>
-                  , in 2D images and in{' '}
-                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>. A
-                  model should know when not to answer, and adapt only when the
-                  update is shown to help. When{' '}
-                  <In href="/works/models-that-check/">
-                    several models work together
+                  Vision-language models can now read a medical scan and write
+                  the report. My research asks whether we can trust what they
+                  write. <strong>Grounding</strong> means{' '}
+                  <In href="/works/grounding-reasoning/">
+                    every finding can be traced to a region of the scan
                   </In>
-                  , it should be clear{' '}
-                  <In href="/works/watermarking/">which one wrote what</In>. My
-                  papers on these appear at <strong>EMNLP</strong>,{' '}
-                  <strong>ECCV</strong> and <strong>MICCAI</strong>.
+                  , in 2D images and in{' '}
+                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>.{' '}
+                  <strong>Reliability</strong> means the model recognises a case
+                  it should not answer, and is updated only after a test shows
+                  the update helps. <strong>Provenance</strong> means that when{' '}
+                  <In href="/works/models-that-check/">
+                    several AI models work together
+                  </In>
+                  , we can tell{' '}
+                  <In href="/works/watermarking/">
+                    which one produced each part
+                  </In>
+                  . This work has appeared at EMNLP, ECCV and MICCAI.
                 </p>
                 <p>
                   I collaborate with{' '}
@@ -170,16 +176,20 @@ const Home = () => {
                   <strong>定位、可靠性与溯源</strong>。
                 </p>
                 <p>
-                  模型报告的每一项发现都应当
-                  <In href="/works/grounding-reasoning/">以影像为依据</In>
+                  如今，视觉语言模型已经可以阅读医学影像并撰写报告。我的研究关心的是：它们写下的内容是否可信。
+                  <strong>定位</strong>是指
+                  <In href="/works/grounding-reasoning/">
+                    每一项发现都能追溯到影像中的某个区域
+                  </In>
                   ，无论是二维图像还是
-                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>
-                  。模型应当知道何时不该作答，并且只在更新被证明有益时才进行适应。当
-                  <In href="/works/models-that-check/">多个模型协同工作</In>
-                  时，应当清楚
-                  <In href="/works/watermarking/">哪一部分出自谁手</In>
-                  。相关论文发表于 <strong>EMNLP</strong>、<strong>ECCV</strong>{' '}
-                  和 <strong>MICCAI</strong>。
+                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>。
+                  <strong>可靠性</strong>
+                  是指模型能识别出自己不该作答的病例，并且只有在检验表明更新有益之后才进行更新。
+                  <strong>溯源</strong>是指当
+                  <In href="/works/models-that-check/">多个 AI 模型协同工作</In>
+                  时，我们能够分辨
+                  <In href="/works/watermarking/">每一部分出自哪个模型</In>
+                  。这些工作发表于 EMNLP、ECCV 和 MICCAI。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
