@@ -45,7 +45,7 @@ const NetworkBg = () => {
           const b = nodes[j]
           const dist = Math.hypot(a.x - b.x, a.y - b.y)
           if (dist < reach) {
-            ctx.strokeStyle = `rgba(29,92,110,${0.09 * (1 - dist / reach)})`
+            ctx.strokeStyle = `rgba(1,131,237,${0.09 * (1 - dist / reach)})`
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
@@ -53,7 +53,7 @@ const NetworkBg = () => {
           }
         }
       }
-      ctx.fillStyle = 'rgba(29,92,110,.16)'
+      ctx.fillStyle = 'rgba(1,131,237,.16)'
       for (const p of nodes) {
         ctx.beginPath()
         ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2)
