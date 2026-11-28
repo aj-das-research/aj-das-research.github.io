@@ -94,6 +94,8 @@ const css = `
 .rmap-cell li .ln{position:absolute;left:5px;width:1.5px;background:#B9C2C5;}
 .rmap-cell li.dot::after{content:'';position:absolute;left:2.5px;top:.62rem;width:6.5px;height:6.5px;border-radius:50%;background:#131A1D;}
 .rmap-cell li:first-child.dot::after{top:.92rem;}
+.rmap-cell li.open::after{background:#FAFAF8;border:1.5px solid #131A1D;width:7.5px;height:7.5px;left:2px;}
+.rmap-cell li.open a{font-weight:400;}
 .rmap-cell a{color:#131A1D;font-weight:500;text-decoration:none;}
 .rmap-cell a:hover{color:#1D5C6E;text-decoration:underline;}
 .rmap-cell .what{color:#5A6468;margin-left:.3rem;font-size:.76rem;}

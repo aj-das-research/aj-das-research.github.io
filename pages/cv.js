@@ -89,6 +89,7 @@ const css = `
 .pub-num{font-family:var(--ui);font-size:7pt;color:#aab2bd;font-weight:600;letter-spacing:.02em;margin-bottom:1.5pt;}
 .pub-tag{display:inline-block;font-weight:700;font-size:7.5pt;line-height:1.35;padding:.05rem .3rem;
   border-radius:.28rem;white-space:nowrap;background:#eceff3;color:#33415a;letter-spacing:.01em;}
+.pub-tag.v-eacl{background:rgba(168,85,247,.16);color:#6b21a8;}
 .pub-tag.v-emnlp{background:rgba(20,184,166,.16);color:#0f766e;}
 .pub-tag.v-eccv{background:rgba(37,99,235,.16);color:#1d4ed8;}
 .pub-tag.v-miccai{background:rgba(34,197,94,.16);color:#15803d;}

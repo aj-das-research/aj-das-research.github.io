@@ -130,32 +130,34 @@ const Home = () => {
                   in Machine Learning at <A href={mbzuai}>MBZUAI</A> in Abu
                   Dhabi, advised by <A href={razzak}>Prof. Imran Razzak</A> and{' '}
                   <A href={lukas}>Prof. Nils Lukas</A>. I work on{' '}
-                  <strong>AI that can be held to account</strong>: models whose
-                  answers can be traced back to the evidence they were given,
-                  and agents whose outputs can be traced back to their source.
+                  <strong>
+                    tracing what an AI system says back to what caused it
+                  </strong>
+                  .
                 </p>
                 <p>
-                  My research has three threads:{' '}
-                  <In href="/works/grounding-reasoning/">
-                    grounding and reasoning in multimodal LLMs
-                  </In>
-                  ,{' '}
+                  I began with a single medical vision-language model, where
+                  each reported finding should{' '}
+                  <In href="/works/grounding-reasoning/">depend on the scan</In>
+                  . That work appears at EMNLP, ECCV and MICCAI, and now extends
+                  from 2D images to 3D CT and MR. I ask the same of several
+                  models working together: can they check one another,{' '}
                   <In href="/works/watermarking/">
-                    provenance and attribution in multi-agent systems
+                    which agent wrote a passage
                   </In>
-                  , and <In href="/works/digital-twins/">digital twins</In>.
-                  Much of my published work applies these ideas to medical
-                  imaging, at venues including EMNLP, ECCV and MICCAI. I
-                  collaborate with{' '}
+                  , and which change to a system made it better. The aim is a
+                  clinical assistant, built from many models, that a radiologist
+                  can check.
+                </p>
+                <p>
+                  I collaborate with{' '}
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
                   Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
-                  Johns Hopkins University.
-                </p>
-                <p>
-                  I co-founded <In href="/startup/">MedOS</In>, a startup
-                  building medical agentic AI. Before the PhD I spent three
-                  years building clinical AI systems, most recently as an AI
-                  Researcher at GE HealthCare.
+                  Johns Hopkins University, and I co-founded{' '}
+                  <In href="/startup/">MedOS</In>, a startup building medical
+                  agentic AI. Before the PhD I spent three years building
+                  clinical AI systems, most recently as an AI Researcher at GE
+                  HealthCare.
                 </p>
               </>
             }
@@ -165,28 +167,22 @@ const Home = () => {
                   你好，我是 Abhijit。我是阿布扎比 <A href={mbzuai}>MBZUAI</A>{' '}
                   机器学习专业的<strong>博士生</strong>，导师为{' '}
                   <A href={razzak}>Imran Razzak 教授</A>和{' '}
-                  <A href={lukas}>Nils Lukas 教授</A>。我研究
-                  <strong>可问责的 AI</strong>
-                  ：让模型的回答能够追溯到其所依据的证据，让智能体的输出能够追溯到其来源。
+                  <A href={lukas}>Nils Lukas 教授</A>。我的研究是
+                  <strong>把 AI 系统的输出追溯到它的成因</strong>。
                 </p>
                 <p>
-                  我的研究包括三个方向：
-                  <In href="/works/grounding-reasoning/">
-                    多模态大语言模型中的定位与推理
-                  </In>
-                  、
-                  <In href="/works/watermarking/">
-                    多智能体系统中的溯源与归因
-                  </In>
-                  ，以及 <In href="/works/digital-twins/">数字孪生</In>
-                  。我已发表的工作大多将这些思路应用于医学影像，发表于
-                  EMNLP、ECCV 和 MICCAI 等会议。我与哈佛医学院的{' '}
-                  <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
+                  我从单个医学视觉语言模型做起：模型报告的每一项发现都应当
+                  <In href="/works/grounding-reasoning/">以影像为依据</In>
+                  。这些工作发表于 EMNLP、ECCV 和
+                  MICCAI，并已从二维图像扩展到三维 CT 与
+                  MR。如今我对多个协同工作的模型提出同样的问题：它们能否相互核查，
+                  <In href="/works/watermarking/">一段内容出自哪个智能体</In>
+                  ，以及系统的哪一次改动带来了提升。目标是一个由多个模型组成、放射科医生可以核查的临床助手。
+                </p>
+                <p>
+                  我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究。
-                </p>
-                <p>
-                  我联合创立了 <In href="/startup/">MedOS</In>
+                  开展合作研究，并联合创立了 <In href="/startup/">MedOS</In>
                   ，一家构建医疗智能体 AI
                   的初创公司。攻读博士之前，我有三年构建临床 AI
                   系统的经验，最近一份工作是 GE 医疗的 AI 研究员。
@@ -230,8 +226,8 @@ const Home = () => {
           <T en="Research map" zh="研究图谱" />
           <small>
             <T
-              en={`${map.papers} papers in ${map.topics} topics, ${map.from} to ${map.to}`}
-              zh={`${map.topics} 个主题下的 ${map.papers} 篇论文，${map.from}–${map.to}`}
+              en={`${map.papers} papers and ${map.open} under review, ${map.from} to ${map.to}`}
+              zh={`${map.papers} 篇已发表、${map.open} 篇在审，${map.from}–${map.to}`}
             />
           </small>
         </h2>

@@ -8,13 +8,27 @@ import { T, useTr } from '../lib/i18n'
 
 const Publications = () => {
   const tr = useTr()
-  const shown = publications.filter(p => p.highlight !== false)
-  // "MICCAI 2026" -> "MICCAI", counted over every listed paper.
-  const venues = {}
-  publications.forEach(p => {
-    const v = p.venue.replace(/\s*\d{4}.*/, '')
-    venues[v] = (venues[v] || 0) + 1
-  })
+  // Every paper is listed: conference papers first, then journals, newest first.
+  const year = p => Number((p.venue.match(/\d{4}/) || [0])[0])
+  const byYear = (a, b) => year(b) - year(a)
+  const conference = publications.filter(p => !p.journal).sort(byYear)
+  const journal = publications.filter(p => p.journal).sort(byYear)
+  // "MICCAI 2026" -> "MICCAI", counted over every paper.
+  const count = list => {
+    const venues = {}
+    list.forEach(p => {
+      const v = p.venue.replace(/\s*\d{4}.*/, '')
+      venues[v] = (venues[v] || 0) + 1
+    })
+    return Object.entries(venues).sort((a, b) => b[1] - a[1])
+  }
+  const h2 = {
+    fontFamily: "'Source Serif 4', Georgia, serif",
+    fontSize: '1.12rem',
+    fontWeight: 500,
+    color: '#131A1D',
+    margin: '1.6rem 0 .2rem'
+  }
 
   return (
     <Layout title={tr({ en: 'Publications', zh: '论文' })}>
@@ -44,13 +58,11 @@ const Publications = () => {
         <span className="label">
           <T en="Publications by venue:" zh="按会议统计：" />
         </span>
-        {Object.entries(venues)
-          .sort((a, b) => b[1] - a[1])
-          .map(([v, n]) => (
-            <span className="chip" key={v}>
-              {v} ×{n}
-            </span>
-          ))}
+        {[...count(conference), ...count(journal)].map(([v, n]) => (
+          <span className="chip" key={v}>
+            {v} ×{n}
+          </span>
+        ))}
       </div>
       <p
         className="linked"
@@ -59,13 +71,13 @@ const Publications = () => {
         <T
           en={
             <>
-              Highlights below; <strong>bold</strong> marks me. All
-              publications:{' '}
+              <strong>Bold</strong> marks me; * marks equal contribution. Also
+              on{' '}
             </>
           }
           zh={
             <>
-              以下为代表性论文；<strong>粗体</strong>为本人。全部论文：
+              <strong>粗体</strong>为本人；* 表示同等贡献。另见
             </>
           }
         />
@@ -76,7 +88,17 @@ const Publications = () => {
         .
       </p>
 
-      {shown.map(p => (
+      <h2 style={h2}>
+        <T en="Conference papers" zh="会议论文" />
+      </h2>
+      {conference.map(p => (
+        <Publication key={p.title} p={p} />
+      ))}
+
+      <h2 style={h2}>
+        <T en="Journal papers" zh="期刊论文" />
+      </h2>
+      {journal.map(p => (
         <Publication key={p.title} p={p} />
       ))}
     </Layout>

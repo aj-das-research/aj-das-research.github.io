@@ -47,7 +47,7 @@ const ResearchMap = () => {
                 {here.map((p, i) => {
                   const centre = i === 0 ? DOT_FIRST : DOT
                   return (
-                    <li className="dot" key={p.name}>
+                    <li className={p.open ? 'dot open' : 'dot'} key={p.name}>
                       {many && (
                         <span
                           className="ln"
@@ -87,6 +87,9 @@ const ResearchMap = () => {
           />
         </span>
         <span>
+          ○ <T en="Under review" zh="在审" />
+        </span>
+        <span>
           │ <T en="Papers in one line of work" zh="同一研究方向的论文" />
         </span>
       </figcaption>
@@ -98,7 +101,8 @@ export const mapSummary = () => {
   const all = topics.flatMap(t => t.papers)
   const ys = all.map(p => p.year)
   return {
-    papers: all.length,
+    papers: all.filter(p => !p.open).length,
+    open: all.filter(p => p.open).length,
     topics: topics.length,
     from: Math.min(...ys),
     to: Math.max(...ys)
