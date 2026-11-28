@@ -133,35 +133,34 @@ const Home = () => {
                   medical vision-language models and multi-agent systems.
                 </p>
                 <p>
-                  Vision-language models can now read a medical scan and write
-                  the report. My research asks whether we can trust what they
-                  write. <strong>Grounding</strong> means{' '}
+                  My recent papers at <strong>EMNLP</strong>,{' '}
+                  <strong>ECCV</strong> and <strong>MICCAI</strong>{' '}
                   <In href="/works/grounding-reasoning/">
-                    every finding can be traced to a region of the scan
+                    reduce hallucination in models that read medical scans and
+                    write reports
                   </In>
-                  , in 2D images and in{' '}
-                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>.{' '}
-                  <strong>Reliability</strong> means the model recognises a case
-                  it should not answer, and is updated only after a test shows
-                  the update helps. <strong>Provenance</strong> means that when{' '}
+                  . I am now extending this work to{' '}
+                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>, and
+                  to systems in which{' '}
                   <In href="/works/models-that-check/">
-                    several AI models work together
-                  </In>
-                  , we can tell{' '}
+                    several models check one another
+                  </In>{' '}
+                  and{' '}
                   <In href="/works/watermarking/">
-                    which one produced each part
+                    each contribution can be attributed to the model that made
+                    it
                   </In>
-                  . This work has appeared at EMNLP, ECCV and MICCAI.
+                  .
                 </p>
                 <p>
                   I collaborate with{' '}
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
                   Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
-                  Johns Hopkins University, and I co-founded{' '}
-                  <In href="/startup/">MedOS</In>, a startup building medical
-                  agentic AI. Before the PhD I spent three years building
-                  clinical AI systems, most recently as an AI Researcher at GE
-                  HealthCare.
+                  Johns Hopkins University. I also co-founded{' '}
+                  <In href="/startup/">MedOS</In>, a startup building AI for
+                  clinical workflows. Before the PhD I spent three years
+                  building clinical AI systems, most recently as an AI
+                  Researcher at GE HealthCare.
                 </p>
               </>
             }
@@ -176,26 +175,26 @@ const Home = () => {
                   <strong>定位、可靠性与溯源</strong>。
                 </p>
                 <p>
-                  如今，视觉语言模型已经可以阅读医学影像并撰写报告。我的研究关心的是：它们写下的内容是否可信。
-                  <strong>定位</strong>是指
+                  我近期发表于 <strong>EMNLP</strong>、<strong>ECCV</strong> 和{' '}
+                  <strong>MICCAI</strong> 的论文，致力于
                   <In href="/works/grounding-reasoning/">
-                    每一项发现都能追溯到影像中的某个区域
+                    减少阅读医学影像并撰写报告的模型所产生的幻觉
                   </In>
-                  ，无论是二维图像还是
-                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>。
-                  <strong>可靠性</strong>
-                  是指模型能识别出自己不该作答的病例，并且只有在检验表明更新有益之后才进行更新。
-                  <strong>溯源</strong>是指当
-                  <In href="/works/models-that-check/">多个 AI 模型协同工作</In>
-                  时，我们能够分辨
-                  <In href="/works/watermarking/">每一部分出自哪个模型</In>
-                  。这些工作发表于 EMNLP、ECCV 和 MICCAI。
+                  。目前我正将这些工作扩展到
+                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>
+                  ，以及这样的系统：其中
+                  <In href="/works/models-that-check/">多个模型相互核查</In>
+                  ，并且
+                  <In href="/works/watermarking/">
+                    每一份贡献都能归因于做出它的模型
+                  </In>
+                  。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究，并联合创立了 <In href="/startup/">MedOS</In>
-                  ，一家构建医疗智能体 AI
+                  开展合作研究。我还联合创立了 <In href="/startup/">MedOS</In>
+                  ，一家为临床工作流程构建 AI
                   的初创公司。攻读博士之前，我有三年构建临床 AI
                   系统的经验，最近一份工作是 GE 医疗的 AI 研究员。
                 </p>
