@@ -70,7 +70,13 @@ const ResearchMap = () => {
           y: mark.top - box.top + mark.height / 2
         }
       })
-      setGeo({ w: g.scrollWidth, h: box.height, points })
+      const cols = topics.map((_, ti) => {
+        const cell = g
+          .querySelector(`ul[data-col="${ti}"]`)
+          .getBoundingClientRect()
+        return { left: cell.left - box.left, width: cell.width }
+      })
+      setGeo({ w: g.scrollWidth, h: box.height, points, cols })
     }
     measure()
     window.addEventListener('resize', measure)
@@ -121,6 +127,20 @@ const ResearchMap = () => {
   const isOn = k => !hover || k === hover || near.has(k)
   const shown = hover && all.find(p => p.name === hover)
   const shownTopic = shown && topics.find(t => t.papers.includes(shown))
+  // The card goes into another column, the one with most empty space below
+  // its papers, so it covers nothing.
+  let spot = null
+  if (geo && shown) {
+    const own = topics.indexOf(shownTopic)
+    topics.forEach((_, ti) => {
+      if (ti === own) return
+      const lowest = Math.max(
+        ...geo.points.filter(p => p.t === ti).map(p => p.y)
+      )
+      const free = geo.h - lowest - 22
+      if (!spot || free > spot.free) spot = { ti, free }
+    })
+  }
 
   return (
     <figure
@@ -186,6 +206,29 @@ const ResearchMap = () => {
             </svg>
           )}
 
+          {shown && spot && (
+            <div
+              className="rmap-card"
+              role="status"
+              style={{
+                left: geo.cols[spot.ti].left,
+                width: geo.cols[spot.ti].width - 10,
+                maxHeight: Math.max(spot.free, 96)
+              }}
+            >
+              <div className="ttl">{splitTitle(shown)[0]}</div>
+              <div className="meta">
+                <span className="chip">
+                  {shown.open
+                    ? tr({ en: 'Under review', zh: '在审' })
+                    : splitTitle(shown)[1]}
+                </span>
+                <span>{tr(shownTopic.lines[shown.lane])}</span>
+              </div>
+              {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
+            </div>
+          )}
+
           <div />
           {topics.map(t => (
             <div className="rmap-topic" key={t.name.en}>
@@ -204,6 +247,7 @@ const ResearchMap = () => {
             ...topics.map((t, ti) => (
               <ul
                 className="rmap-cell"
+                data-col={ti}
                 key={t.name.en + year}
                 style={{ '--pad': `${padOf(t)}px` }}
               >
@@ -265,22 +309,6 @@ const ResearchMap = () => {
             ○ <T en="Under review" zh="在审" />
           </span>
         </figcaption>
-        {shown && (
-          <div className="rmap-card" role="status">
-            <div className="ttl">{splitTitle(shown)[0]}</div>
-            <div className="meta">
-              <span className="chip">
-                {shown.open
-                  ? tr({ en: 'Under review', zh: '在审' })
-                  : splitTitle(shown)[1]}
-              </span>
-              <span>
-                {tr(shownTopic.name)} · {tr(shownTopic.lines[shown.lane])}
-              </span>
-            </div>
-            {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
-          </div>
-        )}
       </div>
     </figure>
   )

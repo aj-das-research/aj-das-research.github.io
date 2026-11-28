@@ -14,7 +14,9 @@ import {
 } from 'react-icons/io5'
 import Layout from '../components/layouts/article'
 import cv from '../lib/cv'
+import zh from '../lib/cv-zh'
 import site from '../lib/site'
+import { useLang } from '../lib/i18n'
 
 // The CV sheet: a white A4 page in LaTeX type on a grey gutter, with the
 // section name in a left column. Layout and type follow the CV page of
@@ -98,6 +100,7 @@ const css = `
 .pub-tag.v-embc{background:rgba(234,179,8,.18);color:#854d0e;}
 .pub-ar{font-size:7.5pt;color:var(--muted);line-height:1.25;margin-top:.5pt;}
 .pub-note{font-size:7.5pt;font-weight:700;color:#7a4b00;line-height:1.2;margin-top:1.5pt;}
+.pub-order{color:var(--muted);font-size:.92em;}
 .pub-title{color:var(--link);hyphens:manual;}
 .pub-links{margin-top:2.5pt;font-family:var(--ui);font-size:7.5pt;display:flex;flex-wrap:wrap;gap:.3rem;}
 .pub-links a{display:inline-flex;align-items:center;text-decoration:none;color:var(--link);
@@ -105,7 +108,7 @@ const css = `
 .pub-links a:hover{background:var(--link);color:#fff;border-color:var(--link);text-decoration:none;}
 
 /* One-page view: the same sheet, cut to fit a single A4 page */
-.cv.cv-one{height:297mm;overflow:hidden;padding:12mm 17mm;font-size:9.1pt;line-height:1.26;--tag-w:58pt;--label-w:80pt;}
+.cv.cv-one{height:297mm;overflow:hidden;padding:11mm 17mm;font-size:8.8pt;line-height:1.24;--tag-w:58pt;--label-w:80pt;}
 .cv.cv-one .cv-head{margin-bottom:8pt;}
 .cv.cv-one .sec{margin-bottom:6pt;}
 .cv.cv-one .pub{margin-bottom:3.5pt;}
@@ -169,7 +172,7 @@ const Authors = ({ authors }) =>
 
 const venueClass = tag => 'v-' + tag.toLowerCase().replace(/[^a-z].*$/, '')
 
-const Pubs = ({ items, numbered, links: showLinks }) =>
+const Pubs = ({ items, numbered, links: showLinks, L }) =>
   items.map((p, i) => {
     const links = p.links || {}
     const main = links.paper || links.arXiv || links.code
@@ -178,9 +181,9 @@ const Pubs = ({ items, numbered, links: showLinks }) =>
         <div className="pub-meta">
           {numbered && <div className="pub-num">{items.length - i}</div>}
           <div className={`pub-tag ${venueClass(p.tag)}`}>[{p.tag}]</div>
-          {p.note && <div className="pub-ar">{p.note}</div>}
+          {p.note && <div className="pub-ar">{L(p.note)}</div>}
           {p.authors.includes(site.name + '*') && (
-            <div className="pub-note">Co-first author</div>
+            <div className="pub-note">{L('Co-first author')}</div>
           )}
         </div>
         <div>
@@ -193,6 +196,7 @@ const Pubs = ({ items, numbered, links: showLinks }) =>
           )}
           <div>
             <Authors authors={p.authors} />. {p.venue}.
+            {p.order && <span className="pub-order"> {L(p.order)}.</span>}
           </div>
           {showLinks && p.links && (
             <div className="pub-links">
@@ -208,20 +212,20 @@ const Pubs = ({ items, numbered, links: showLinks }) =>
     )
   })
 
-const Entries = ({ items, first }) =>
+const Entries = ({ items, first, L }) =>
   items.map(e => (
     <div key={e.title + e.place}>
       <div className="line">
         <span>
-          <span className="hd">{e.title}</span>,{' '}
-          {e.href ? <Ext href={e.href}>{e.place}</Ext> : e.place}
+          <span className="hd">{L(e.title)}</span>,{' '}
+          {e.href ? <Ext href={e.href}>{L(e.place)}</Ext> : L(e.place)}
         </span>
-        <span className="dt">{e.date}</span>
+        <span className="dt">{L(e.date)}</span>
       </div>
       {e.notes && (
         <ul className="ul">
           {(first ? e.notes.slice(0, 1) : e.notes).map(n => (
-            <li key={n}>{n}</li>
+            <li key={n}>{L(n)}</li>
           ))}
         </ul>
       )}
@@ -242,6 +246,13 @@ const CV = () => {
   const [view, setView] = useState('full')
   const [active, setActive] = useState(sections[0][0])
   const full = view === 'full'
+  const { lang } = useLang()
+  // Chinese when the site is in Chinese; anything without a translation,
+  // and all paper titles, authors and venues, stay in English.
+  const L = s =>
+    lang === 'zh' && typeof s === 'string'
+      ? zh[s] || s.replace('Present', '至今')
+      : s
   const keep = items => (full ? items : items.filter(x => x.short))
 
   // Highlight the section in view in the side rail.
@@ -275,14 +286,14 @@ const CV = () => {
               aria-pressed={full}
               onClick={() => setView('full')}
             >
-              Full
+              {L('Full')}
             </button>
             <button
               type="button"
               aria-pressed={!full}
               onClick={() => setView('short')}
             >
-              1 page
+              {L('1 page')}
             </button>
           </div>
           <a
@@ -291,7 +302,7 @@ const CV = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <IoDownloadOutline /> Download PDF
+            <IoDownloadOutline /> {L('Download PDF')}
           </a>
         </div>
 
@@ -303,7 +314,7 @@ const CV = () => {
                 href={`#${id}`}
                 className={active === id ? 'active' : undefined}
               >
-                {label}
+                {L(label)}
               </a>
             ))}
           </nav>
@@ -312,7 +323,9 @@ const CV = () => {
         <div className={full ? 'cv' : 'cv cv-one'}>
           <header className="cv-head">
             <div className="name">{site.name}</div>
-            <div className="subtitle">{cv.headline.en}</div>
+            <div className="subtitle">
+              {cv.headline[lang] || cv.headline.en}
+            </div>
             <div className="contact">
               <span className="ci">
                 <IoMailOutline size={11} />
@@ -327,70 +340,81 @@ const CV = () => {
               </span>
               <Ext href={site.links.scholar}>Google Scholar</Ext>
             </div>
-            {full && <div className="updated">Updated on {cv.updated.en}</div>}
+            {full && (
+              <div className="updated">
+                {L('Updated on')} {cv.updated[lang] || cv.updated.en}
+              </div>
+            )}
           </header>
 
           <Sec
             id="research-interests"
             icon={<IoBulbOutline size={12} />}
-            label="Research Interests"
+            label={L('Research Interests')}
           >
-            {full && <div>{cv.interests.lead}</div>}
+            {full && <div>{L(cv.interests.lead)}</div>}
             {full ? (
               <ol className="ol">
                 {cv.interests.items.map(it => (
                   <li key={it.name}>
-                    <strong>{it.name}</strong>: {it.text}
+                    <strong>{L(it.name)}</strong>: {L(it.text)}
                   </li>
                 ))}
               </ol>
             ) : (
-              <div>{cv.interests.items.map(it => it.name).join('; ')}.</div>
+              <div>{L(cv.interests.lead)}</div>
             )}
           </Sec>
 
           <Sec
             id="education"
             icon={<IoSchoolOutline size={12} />}
-            label="Education"
+            label={L('Education')}
           >
-            <Entries items={cv.education} />
+            <Entries items={cv.education} L={L} />
           </Sec>
 
           <Sec
             id="conference-publications"
             icon={<IoDocumentTextOutline size={12} />}
-            label={full ? 'Conference Publications' : 'Selected Publications'}
+            label={L(
+              full ? 'Conference Publications' : 'Selected Publications'
+            )}
           >
             <div className="sec-note">
-              * denotes equal contribution.
-              {!full && ` ${cv.counts}`}
+              {L('* denotes equal contribution.')}
+              {!full && ` ${L(cv.counts)}`}
             </div>
-            <Pubs items={keep(cv.conference)} numbered={full} links={full} />
+            <Pubs
+              items={keep(cv.conference)}
+              numbered={full}
+              links={full}
+              L={L}
+            />
           </Sec>
 
           {full && (
             <Sec
               id="journal-publications"
               icon={<IoNewspaperOutline size={12} />}
-              label="Journal Publications"
+              label={L('Journal Publications')}
             >
-              <Pubs items={cv.journal} numbered links />
+              <Pubs items={cv.journal} numbered links L={L} />
             </Sec>
           )}
 
           <Sec
             id="experience"
             icon={<IoBriefcaseOutline size={12} />}
-            label="Work Experience"
+            label={L('Work Experience')}
           >
-            <Entries items={keep(cv.experience)} first={!full} />
+            <Entries items={keep(cv.experience)} first={!full} L={L} />
             {full && (
               <>
-                <div className="hd">Research collaborations</div>
+                <div className="hd">{L('Research collaborations')}</div>
                 <ul className="ul">
                   {cv.collaborations.map(c => (
-                    <li key={c}>{c}</li>
+                    <li key={c}>{L(c)}</li>
                   ))}
                 </ul>
               </>
@@ -400,14 +424,14 @@ const CV = () => {
           <Sec
             id="tools"
             icon={<IoConstructOutline size={12} />}
-            label="Open-Source Tools"
+            label={L('Open-Source Tools')}
           >
             {keep(cv.tools).map(t => (
               <div className={full ? 'sub' : undefined} key={t.name}>
                 <Ext href={t.href} className="hd">
                   {t.name}
                 </Ext>
-                : {full ? t.text : t.brief}
+                : {L(full ? t.text : t.brief)}
               </div>
             ))}
           </Sec>
@@ -415,11 +439,11 @@ const CV = () => {
           <Sec
             id="skills"
             icon={<IoCodeSlashOutline size={12} />}
-            label="Skills"
+            label={L('Skills')}
           >
             {(full ? cv.skills : cv.skills.slice(0, 2)).map(s => (
               <div key={s.name}>
-                <span className="hd">{s.name}:</span> {s.text}
+                <span className="hd">{L(s.name)}:</span> {L(s.text)}
               </div>
             ))}
           </Sec>

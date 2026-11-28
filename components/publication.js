@@ -45,7 +45,14 @@ const Publication = ({ p }) => {
           {p.equal && (
             <span style={{ opacity: 0.7 }}>
               {' '}
-              <T en="(*equal contribution)" zh="（*同等贡献）" />
+              {p.publishedOrder ? (
+                <T
+                  en={`(*equal contribution; published order: ${p.publishedOrder})`}
+                  zh={`（*同等贡献；发表时的作者顺序：${p.publishedOrder}）`}
+                />
+              ) : (
+                <T en="(*equal contribution)" zh="（*同等贡献）" />
+              )}
             </span>
           )}
         </div>
