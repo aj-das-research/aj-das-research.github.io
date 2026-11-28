@@ -130,24 +130,32 @@ const Home = () => {
                   in Machine Learning at <A href={mbzuai}>MBZUAI</A> in Abu
                   Dhabi, advised by <A href={razzak}>Prof. Imran Razzak</A> and{' '}
                   <A href={lukas}>Prof. Nils Lukas</A>. I work on{' '}
-                  <strong>
-                    tracing what an AI system says back to what caused it
-                  </strong>
+                  <In href="/works/grounding-reasoning/">
+                    hallucination and grounding in medical vision-language
+                    models
+                  </In>
+                  ,{' '}
+                  <In href="/works/3d-medical-imaging/">
+                    3D CT and MR foundation models
+                  </In>
+                  ,{' '}
+                  <In href="/works/models-that-check/">
+                    self-improving multi-agent systems
+                  </In>
+                  , and{' '}
+                  <In href="/works/watermarking/">
+                    provenance and attribution for AI agents
+                  </In>
                   .
                 </p>
                 <p>
-                  I began with a single medical vision-language model, where
-                  each reported finding should{' '}
-                  <In href="/works/grounding-reasoning/">depend on the scan</In>
-                  . That work appears at EMNLP, ECCV and MICCAI, and now extends
-                  from 2D images to 3D CT and MR. I ask the same of several
-                  models working together: can they check one another,{' '}
-                  <In href="/works/watermarking/">
-                    which agent wrote a passage
-                  </In>
-                  , and which change to a system made it better. The aim is a
-                  clinical assistant, built from many models, that a radiologist
-                  can check.
+                  The common thread is tracing an output back to what caused it:
+                  a finding to a region of the scan, a passage to the agent that
+                  wrote it, a gain to the change that produced it. My papers
+                  appear at <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
+                  <strong>MICCAI</strong>, on decoding-time hallucination
+                  control, test-time adaptation and out-of-distribution
+                  detection, and reinforcement-learning post-training.
                 </p>
                 <p>
                   I collaborate with{' '}
@@ -167,17 +175,26 @@ const Home = () => {
                   你好，我是 Abhijit。我是阿布扎比 <A href={mbzuai}>MBZUAI</A>{' '}
                   机器学习专业的<strong>博士生</strong>，导师为{' '}
                   <A href={razzak}>Imran Razzak 教授</A>和{' '}
-                  <A href={lukas}>Nils Lukas 教授</A>。我的研究是
-                  <strong>把 AI 系统的输出追溯到它的成因</strong>。
+                  <A href={lukas}>Nils Lukas 教授</A>。我的研究方向包括
+                  <In href="/works/grounding-reasoning/">
+                    医学视觉语言模型中的幻觉与定位
+                  </In>
+                  、
+                  <In href="/works/3d-medical-imaging/">
+                    三维 CT 与 MR 基础模型
+                  </In>
+                  、
+                  <In href="/works/models-that-check/">
+                    自我改进的多智能体系统
+                  </In>
+                  ，以及
+                  <In href="/works/watermarking/">AI 智能体的溯源与归因</In>。
                 </p>
                 <p>
-                  我从单个医学视觉语言模型做起：模型报告的每一项发现都应当
-                  <In href="/works/grounding-reasoning/">以影像为依据</In>
-                  。这些工作发表于 EMNLP、ECCV 和
-                  MICCAI，并已从二维图像扩展到三维 CT 与
-                  MR。如今我对多个协同工作的模型提出同样的问题：它们能否相互核查，
-                  <In href="/works/watermarking/">一段内容出自哪个智能体</In>
-                  ，以及系统的哪一次改动带来了提升。目标是一个由多个模型组成、放射科医生可以核查的临床助手。
+                  贯穿其中的主线是把输出追溯到它的成因：一项发现对应影像中的某个区域，一段内容对应写下它的智能体，一次提升对应带来它的改动。我的论文发表于{' '}
+                  <strong>EMNLP</strong>、<strong>ECCV</strong> 和{' '}
+                  <strong>MICCAI</strong>
+                  ，内容涉及解码阶段的幻觉抑制、测试时适应与分布外检测，以及基于强化学习的后训练。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>

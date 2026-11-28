@@ -1,34 +1,23 @@
 import NextLink from 'next/link'
-import {
-  Box,
-  Heading,
-  Text,
-  Container,
-  Divider,
-  Button
-} from '@chakra-ui/react'
 import { T } from '../lib/i18n'
 
-const NotFound = () => {
-  return (
-    <Container>
-      <Heading as="h1">
-        <T en="Not found" zh="页面未找到" />
-      </Heading>
-      <Text>
-        <T
-          en="The page you're looking for was not found."
-          zh="您要找的页面不存在。"
-        />
-      </Text>
-      <Divider my={6} />
-      <Box my={6} align="center">
-        <Button as={NextLink} href="/" colorScheme="teal">
-          <T en="Return to home" zh="返回首页" />
-        </Button>
-      </Box>
-    </Container>
-  )
-}
+const NotFound = () => (
+  <div>
+    <h1 className="page-title">
+      <T en="Not found" zh="页面未找到" />
+    </h1>
+    <p className="page-lead">
+      <T
+        en="The page you're looking for was not found."
+        zh="您要找的页面不存在。"
+      />
+    </p>
+    <p className="linked">
+      <NextLink href="/">
+        ← <T en="Return to the home page" zh="返回首页" />
+      </NextLink>
+    </p>
+  </div>
+)
 
 export default NotFound

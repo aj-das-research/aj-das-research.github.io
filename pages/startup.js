@@ -37,12 +37,15 @@ const Startup = () => {
   const muted = useColorModeValue('gray.600', 'gray.400')
   return (
     <Layout title={tr({ en: 'Startup', zh: '创业' })}>
-      <Container pb={8}>
-        <SimpleGrid columns={[1, 1, 2]} gap={8} alignItems="center" mt={4}>
+      <Container maxW="100%" px={0} pb={2}>
+        <SimpleGrid columns={[1, 1, 2]} gap={8} alignItems="center">
           <Box>
-            <Heading as="h2" fontSize={32} fontWeight="normal" mb={3}>
+            <h1
+              className="page-title"
+              style={{ fontSize: '2rem', fontWeight: 600 }}
+            >
               <T en="Startup" zh="创业" />
-            </Heading>
+            </h1>
             <Text fontSize="lg" mb={5}>
               <T
                 en={
