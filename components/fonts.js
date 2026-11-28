@@ -1,6 +1,117 @@
-const Fonts = () => (
-  <style jsx global>{`
-    @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;700&display=swap');
-  `}</style>
-)
+// Site-wide styles that are easier to state as plain CSS than as props.
+const css = `
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,250,248,.82);
+  border-bottom:1px solid #E2E7E8;-webkit-backdrop-filter:saturate(1.6) blur(8px);backdrop-filter:saturate(1.6) blur(8px);}
+.site-nav .inner{width:90%;max-width:840px;margin:0 auto;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;padding:.6rem 0;min-height:54px;}
+.site-nav .brand{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;color:#131A1D;font-weight:600;
+  font-size:1.35rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;text-decoration:none;}
+.site-nav .brand:hover{opacity:.72;}
+.site-nav .links{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .3rem;}
+.site-nav .nl{position:relative;display:inline-flex;align-items:center;padding:.4rem .65rem;font-size:.92rem;
+  font-weight:500;color:#485256;border-radius:5px;white-space:nowrap;text-decoration:none;
+  transition:color .15s ease,background-color .15s ease;}
+.site-nav .nl:hover{color:#131A1D;background:#EEF2F3;}
+.site-nav .nl.active{color:#1D5C6E;}
+.site-nav .nl.active::after{content:'';position:absolute;left:.65rem;right:.65rem;bottom:.12rem;height:1.5px;
+  background:#3B8595;border-radius:2px;}
+.site-nav .nl.startup{color:#00509F;}
+.site-nav .nl.startup:hover{color:#006AD6;background:#EAF2FC;}
+.site-nav .nl.startup.active::after{background:#006AD6;}
+.site-nav .lang{display:inline-grid;grid-template-columns:1fr 1fr;background:#E9EEEF;border-radius:999px;
+  padding:3px;margin-left:.5rem;font-size:.75rem;font-weight:600;}
+.site-nav .lang button{border:0;background:none;cursor:pointer;font:inherit;color:#485256;padding:.2rem .6rem;
+  border-radius:999px;}
+.site-nav .lang button[aria-pressed="true"]{background:#1D5C6E;color:#FAFAF8;}
+.site-nav .burger{display:none;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;
+  border:0;background:none;cursor:pointer;align-items:center;}
+.site-nav .burger span{display:block;width:19px;height:1.6px;border-radius:2px;background:#485256;}
+@media (max-width:820px){
+  .site-nav .links{display:none;position:absolute;top:100%;right:5%;flex-direction:column;align-items:stretch;
+    background:#FAFAF8;border:1px solid #D2DADC;border-radius:5px;padding:.35rem;min-width:11rem;
+    box-shadow:0 8px 24px rgba(19,26,29,.10);}
+  .site-nav .links.open{display:flex;}
+  .site-nav .burger{display:inline-flex;}
+  .site-nav .lang{margin:.35rem .3rem .1rem;}
+}
+.site-footer{border-top:1px solid #E2E7E8;text-align:center;padding:1.5rem 0;margin-top:2.75rem;
+  font-size:.82rem;color:#5A6468;}
+.net-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* About page */
+.about-grid{display:grid;grid-template-columns:minmax(190px,235px) 1fr;gap:2.25rem;align-items:start;}
+.profile{display:flex;flex-direction:column;gap:1.1rem;}
+.profile img{width:100%;display:block;border-radius:8px;border:1px solid #E2E7E8;}
+.profile h2{font-family:'Inter',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:#5A6468;margin:0 0 .4rem;}
+.contact p{margin:.12rem 0 0;font-size:.88rem;line-height:1.5;}
+.contact .group{margin-top:.55rem;}
+.contact .group:first-of-type{margin-top:.1rem;}
+.tag{display:inline-block;font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  line-height:1.5;padding:.05em .42em;border-radius:4px;border:1px solid;white-space:nowrap;}
+.tag-academic{color:#144553;background:#E1EDF0;border-color:#BFD5DB;}
+.tag-startup{color:#00509F;background:#EAF2FC;border-color:#CBE0F8;}
+.contact .note{margin-top:.5rem;font-size:.78rem;line-height:1.45;color:#5A6468;}
+.career{border-collapse:collapse;width:100%;font-size:.86rem;}
+.career td{padding:.16rem .5rem .45rem 0;vertical-align:top;line-height:1.4;}
+.career td.when{color:#646E73;white-space:nowrap;}
+.career i{color:#485256;}
+.info p{margin:0 0 1rem;}
+.info strong{font-weight:600;color:#1B2326;}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 1rem;}
+.pills a{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .85rem;min-height:36px;
+  border:1px solid #D2DADC;border-radius:999px;background:#FAFAF8;color:#131A1D;font-size:.85rem;font-weight:500;
+  line-height:1.2;text-decoration:none;transition:background-color .15s ease,border-color .15s ease;}
+.pills a svg{color:#1D5C6E;}
+.pills a:hover{background:#E1EDF0;border-color:#3B8595;}
+.sec-h{display:flex;align-items:baseline;gap:.5rem;font-family:'Source Serif 4',Georgia,serif;font-weight:500;
+  color:#131A1D;font-size:1.2rem;padding-bottom:.5rem;margin:0 0 .6rem;border-bottom:1px solid #E2E7E8;}
+.sec-h small{font-family:'Inter',sans-serif;font-size:.86rem;color:#5A6468;font-weight:400;}
+.news-list{margin-top:.5rem;padding-left:1rem;border-left:1px solid #D2DADC;}
+.news-item{display:flex;gap:.85rem;align-items:baseline;margin:0 0 .6rem;font-size:.9rem;line-height:1.55;}
+.news-item .when{flex:0 0 3.8rem;color:#646E73;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.chip{display:inline-block;padding:.06em .5em;border:1px solid #D2DADC;border-radius:5px;background:#EAF0F2;
+  color:#144553;font-size:.78em;font-weight:600;line-height:1.5;letter-spacing:.01em;white-space:nowrap;}
+@media (max-width:700px){.about-grid{grid-template-columns:1fr;}.profile img{max-width:220px;}}
+
+.info a,.contact a,.news-item a,.pub-row a,.venue-summary a,.linked a{color:#1D5C6E;text-decoration:none;text-underline-offset:2px;}
+.info a:hover,.contact a:hover,.news-item a:hover,.pub-row a:hover,.linked a:hover{color:#3B8595;text-decoration:underline;}
+.info .pills a,.info .pills a:hover{color:#131A1D;text-decoration:none;}
+
+/* Research map */
+.rmap{margin-top:.4rem;overflow-x:auto;}
+.rmap-grid{display:grid;grid-template-columns:2.4rem repeat(var(--cols),minmax(150px,1fr));min-width:680px;}
+.rmap-topic{padding:0 .9rem .7rem 0;}
+.rmap-topic h3{font-family:'Source Serif 4',Georgia,serif;font-size:1rem;font-weight:600;color:#131A1D;margin:0;}
+.rmap-topic h3 span{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:400;color:#5A6468;margin-left:.35rem;}
+.rmap-topic p{font-size:.76rem;line-height:1.4;color:#5A6468;margin:.15rem 0 0;}
+.rmap-year{font-size:.8rem;color:#646E73;border-top:1px solid #E2E7E8;padding-top:.42rem;font-variant-numeric:tabular-nums;}
+.rmap-cell{border-top:1px solid #E2E7E8;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+.rmap-cell li:last-child{flex:1;}
+.rmap-cell li{position:relative;padding:.12rem .6rem .12rem 1.5rem;font-size:.8rem;line-height:1.45;}
+.rmap-cell li:first-child{padding-top:.42rem;}
+.rmap-cell li:last-child{padding-bottom:.5rem;}
+.rmap-cell li .ln{position:absolute;left:5px;width:1.5px;background:#B9C2C5;}
+.rmap-cell li.dot::after{content:'';position:absolute;left:2.5px;top:.62rem;width:6.5px;height:6.5px;border-radius:50%;background:#131A1D;}
+.rmap-cell li:first-child.dot::after{top:.92rem;}
+.rmap-cell a{color:#131A1D;font-weight:500;text-decoration:none;}
+.rmap-cell a:hover{color:#1D5C6E;text-decoration:underline;}
+.rmap-cell .what{color:#5A6468;margin-left:.3rem;font-size:.76rem;}
+.rmap-cell li.gap{min-height:1.4rem;}
+.rmap-legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:.8rem;font-size:.78rem;color:#485256;}
+
+/* Publication list */
+.pub-row{display:grid;grid-template-columns:3.4rem 1fr;gap:0 .75rem;padding:1rem 0;border-top:1px solid #E2E7E8;}
+.pub-row:first-of-type{border-top:none;}
+.pub-row .year{font-family:'Source Serif 4',Georgia,serif;font-size:1.05rem;font-weight:500;color:#5A6468;}
+.pub-row .title{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.02rem;color:#131A1D;line-height:1.35;}
+.pub-row .links{display:inline-flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem;margin-left:.5rem;}
+.pub-row .authors{font-size:.88rem;color:#485256;margin:.1rem 0;}
+.pub-row .authors strong{color:#1B2326;font-weight:600;}
+.pub-row .venue{font-size:.83rem;font-weight:500;color:#5A6468;margin-top:.3rem;}
+.venue-summary{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0 1rem;font-size:.8rem;}
+.venue-summary .label{color:#5A6468;font-weight:500;margin-right:.15rem;}
+`
+
+const Fonts = () => <style dangerouslySetInnerHTML={{ __html: css }} />
 export default Fonts

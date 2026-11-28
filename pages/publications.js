@@ -1,46 +1,84 @@
-import { Container, Heading, Box, Text, Link, Flex } from '@chakra-ui/react'
 import { IoSchool } from 'react-icons/io5'
 import Layout from '../components/layouts/article'
-import Section from '../components/section'
 import Publication from '../components/publication'
+import ResearchMap from '../components/research-map'
 import publications from '../lib/publications'
 import site from '../lib/site'
 import { T, useTr } from '../lib/i18n'
 
 const Publications = () => {
   const tr = useTr()
+  const shown = publications.filter(p => p.highlight !== false)
+  // "MICCAI 2026" -> "MICCAI", counted over every listed paper.
+  const venues = {}
+  publications.forEach(p => {
+    const v = p.venue.replace(/\s*\d{4}.*/, '')
+    venues[v] = (venues[v] || 0) + 1
+  })
+
   return (
     <Layout title={tr({ en: 'Publications', zh: '论文' })}>
-      <Container>
-        <Flex align="baseline" wrap="wrap" columnGap={3} mb={4}>
-          <Heading as="h3" fontSize={20}>
-            <T en="Highlights" zh="代表性论文" />
-          </Heading>
-          <Text fontSize="sm">
-            <T en="(All publications: " zh="（全部论文：" />
-            <Link
-              href={site.links.scholar}
-              target="_blank"
-              display="inline-flex"
-              alignItems="center"
-              gap={1}
-            >
-              <IoSchool /> Google Scholar
-            </Link>
-            <T en=")" zh="）" />
-          </Text>
-        </Flex>
+      <h1
+        style={{
+          fontFamily: "'Source Serif 4', Georgia, serif",
+          fontSize: '1.35rem',
+          fontWeight: 500,
+          color: '#131A1D',
+          marginBottom: '.9rem'
+        }}
+      >
+        <T en="Publications" zh="论文" />
+      </h1>
 
-        <Section delay={0.1}>
-          <Box mt={6}>
-            {publications
-              .filter(p => p.highlight !== false)
-              .map(p => (
-                <Publication key={p.title} p={p} />
-              ))}
-          </Box>
-        </Section>
-      </Container>
+      <ResearchMap />
+
+      <hr
+        style={{
+          border: 'none',
+          borderTop: '1px solid #E2E7E8',
+          margin: '1.5rem 0'
+        }}
+      />
+
+      <div className="venue-summary">
+        <span className="label">
+          <T en="Publications by venue:" zh="按会议统计：" />
+        </span>
+        {Object.entries(venues)
+          .sort((a, b) => b[1] - a[1])
+          .map(([v, n]) => (
+            <span className="chip" key={v}>
+              {v} ×{n}
+            </span>
+          ))}
+      </div>
+      <p
+        className="linked"
+        style={{ color: '#5A6468', fontSize: '.92rem', marginBottom: '1rem' }}
+      >
+        <T
+          en={
+            <>
+              Highlights below; <strong>bold</strong> marks me. All
+              publications:{' '}
+            </>
+          }
+          zh={
+            <>
+              以下为代表性论文；<strong>粗体</strong>为本人。全部论文：
+            </>
+          }
+        />
+        <a href={site.links.scholar} target="_blank" rel="noopener noreferrer">
+          <IoSchool style={{ display: 'inline', verticalAlign: '-2px' }} />{' '}
+          Google Scholar
+        </a>
+        .
+      </p>
+
+      {shown.map(p => (
+        <Publication key={p.title} p={p} />
+      ))}
     </Layout>
   )
 }

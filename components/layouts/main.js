@@ -1,15 +1,15 @@
 import Head from 'next/head'
+import { Box, Container } from '@chakra-ui/react'
 import NavBar from '../navbar'
-import { Box, Container, useColorModeValue } from '@chakra-ui/react'
 import Footer from '../footer'
+import NetworkBg from '../network-bg'
 import site from '../../lib/site'
 
 const Main = ({ children, router }) => {
   // The CV page is an A4 sheet on a grey gutter, so it needs a wider column.
   const sheet = router.pathname === '/cv'
-  const gutter = useColorModeValue('#e9ebee', undefined)
   return (
-    <Box as="main" pb={8} bg={sheet ? gutter : undefined} minH="100vh">
+    <Box as="main" bg={sheet ? '#e9ebee' : undefined} minH="100vh">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={`${site.name}, ${site.tagline}`} />
@@ -26,11 +26,11 @@ const Main = ({ children, router }) => {
         <title>{`${site.name} - Homepage`}</title>
       </Head>
 
+      {!sheet && <NetworkBg />}
       <NavBar path={router.asPath.split(/[?#]/)[0]} />
 
-      <Container maxW={sheet ? '900px' : 'container.md'} pt={24}>
+      <Container maxW={sheet ? '900px' : '840px'} w="90%" px={0} pt="98px">
         {children}
-
         <Footer />
       </Container>
     </Box>

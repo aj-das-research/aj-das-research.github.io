@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  // Shown in the footer as the last-updated date.
+  env: { BUILD_DATE: new Date().toISOString().slice(0, 10) },
   swcMinify: true,
   // GitHub Pages serves static files only.
   output: 'export',

@@ -1,5 +1,3 @@
-import { Box, Text, Link, HStack, Badge } from '@chakra-ui/react'
-import { ExternalLinkIcon } from '@chakra-ui/icons'
 import Video from './video'
 import site from '../lib/site'
 import { T, useTr } from '../lib/i18n'
@@ -11,47 +9,54 @@ const linkLabels = {
   video: '视频'
 }
 
-const LinkList = ({ links }) => {
+// One paper: year on the left, then serif title with bracketed links,
+// authors and venue.
+const Publication = ({ p }) => {
   const tr = useTr()
+  const year = (p.venue.match(/\d{4}/) || [''])[0]
+  const links = Object.entries(p.links || {}).filter(([, href]) => href)
   return (
-    <HStack spacing={3} mt={1} flexWrap="wrap" rowGap={1}>
-      {Object.entries(links || {})
-        .filter(([, href]) => href)
-        .map(([label, href]) => (
-          <Link key={label} href={href} target="_blank" fontSize="sm">
-            {tr({ en: label, zh: linkLabels[label] || label })}{' '}
-            <ExternalLinkIcon mx="2px" />
-          </Link>
-        ))}
-    </HStack>
+    <div className="pub-row">
+      <div className="year">{year}</div>
+      <div>
+        <span className="title">{p.title}</span>
+        {links.length > 0 && (
+          <span className="links">
+            {links.map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                [{tr({ en: label, zh: linkLabels[label] || label })}]
+              </a>
+            ))}
+          </span>
+        )}
+        <div className="authors">
+          {p.authors.split(', ').map((name, i) => (
+            <span key={name}>
+              {i > 0 && ', '}
+              {name === site.name ? <strong>{name}</strong> : name}
+              {(p.equal || []).includes(name) && '*'}
+            </span>
+          ))}
+          {p.equal && (
+            <span style={{ opacity: 0.7 }}>
+              {' '}
+              <T en="(*equal contribution)" zh="（*同等贡献）" />
+            </span>
+          )}
+        </div>
+        <div className="venue">
+          {p.venue}
+          {p.status && ` · ${p.status}`}
+        </div>
+        {p.video && <Video video={p.video} title={p.title} />}
+      </div>
+    </div>
   )
 }
-
-const Publication = ({ p }) => (
-  <Box mb={6}>
-    <Text fontWeight="bold">{p.title}</Text>
-    <Text fontSize="sm">
-      {p.authors.split(', ').map((name, i) => (
-        <span key={name}>
-          {i > 0 && ', '}
-          {name === site.name ? <b>{name}</b> : name}
-          {(p.equal || []).includes(name) && '*'}
-        </span>
-      ))}
-      {p.equal && (
-        <Text as="span" opacity={0.7}>
-          {' '}
-          <T en="(*equal contribution)" zh="（*同等贡献）" />
-        </Text>
-      )}
-    </Text>
-    <HStack spacing={2} mt={1}>
-      <Badge colorScheme="teal">{p.venue}</Badge>
-      {p.status && <Badge>{p.status}</Badge>}
-    </HStack>
-    <LinkList links={p.links} />
-    {p.video && <Video video={p.video} title={p.title} />}
-  </Box>
-)
 
 export default Publication

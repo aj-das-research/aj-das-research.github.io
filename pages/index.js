@@ -1,305 +1,242 @@
 import NextLink from 'next/link'
 import {
-  Link,
-  Container,
-  Heading,
-  Box,
-  Button,
-  List,
-  ListItem,
-  Wrap,
-  WrapItem,
-  Tag
-} from '@chakra-ui/react'
-import { ChevronRightIcon } from '@chakra-ui/icons'
-import Paragraph from '../components/paragraph'
-import { BioSection, BioYear } from '../components/bio'
-import Layout from '../components/layouts/article'
-import Section from '../components/section'
-import {
+  IoSchool,
   IoLogoGithub,
   IoLogoLinkedin,
-  IoSchool,
-  IoMail,
   IoCube,
   IoDocumentText
 } from 'react-icons/io5'
-import Image from 'next/image'
+import Layout from '../components/layouts/article'
+import ResearchMap, { mapSummary } from '../components/research-map'
 import site from '../lib/site'
 import news from '../lib/news'
 import profileImage from '../public/images/profile.jpg'
 import { T, useTr } from '../lib/i18n'
 
-const interests = [
-  {
-    en: 'Grounding and Reasoning in Multimodal LLMs',
-    zh: '多模态大语言模型中的定位与推理'
-  },
-  {
-    en: 'Provenance and Attribution in Multi-Agent Systems',
-    zh: '多智能体系统中的溯源与归因'
-  },
-  { en: 'Digital Twins', zh: '数字孪生' }
-]
-
-const A = ({ href, children }) => (
-  <Link href={href} target="_blank">
-    {children}
-  </Link>
-)
 const razzak = 'https://scholar.google.com/citations?user=GlXI4N8AAAAJ&hl=en'
-const lukas = 'https://scholar.google.com/citations?user=fmlEab4AAAAJ&hl=en'
+const lukas = 'https://nilslukas.github.io/'
 const rajpurkar = 'https://www.pranavrajpurkar.com/'
 const zhou = 'https://www.zongweiz.com/'
-const MedOS = () => (
-  <Link as={NextLink} href="/startup/" scroll={false}>
-    MedOS Limited
-  </Link>
+const mbzuai = 'https://mbzuai.ac.ae/'
+const medos = 'https://medos.tech/'
+
+const A = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
 )
 
-const webLinks = [
-  {
-    href: site.links.cv,
-    icon: <IoDocumentText />,
-    label: { en: 'CV', zh: '简历' }
-  },
-  { href: site.links.github, icon: <IoLogoGithub />, label: 'GitHub' },
-  { href: site.links.scholar, icon: <IoSchool />, label: 'Google Scholar' },
-  { href: site.links.linkedin, icon: <IoLogoLinkedin />, label: 'LinkedIn' },
-  { href: site.links.huggingface, icon: <IoCube />, label: 'Hugging Face' },
-  { href: `mailto:${site.email}`, icon: <IoMail />, label: site.email }
-].filter(l => l.href)
+const In = ({ href, children }) => (
+  <NextLink href={href} scroll={false}>
+    {children}
+  </NextLink>
+)
+
+// Newest first: [years, role (en, zh), place].
+const career = [
+  ['2026–now', { en: 'PhD student', zh: '博士生' }, 'MBZUAI'],
+  ['2026–now', { en: 'Co-founder and CTO', zh: '联合创始人兼 CTO' }, 'MedOS'],
+  ['2026', { en: 'Research Engineer', zh: '研究工程师' }, 'MBZUAI'],
+  ['2025–26', { en: 'AI Engineer', zh: 'AI 工程师' }, 'Innovxcare AI'],
+  ['2025', { en: 'AI Researcher', zh: 'AI 研究员' }, 'GE HealthCare'],
+  [
+    '2023–24',
+    { en: 'Research Fellow', zh: '研究员' },
+    'Northwestern University'
+  ],
+  ['2023', { en: 'B.Tech.', zh: '工学学士' }, 'MAKAUT, India']
+]
 
 const Home = () => {
   const tr = useTr()
+  const map = mapSummary()
+  const pills = [
+    { href: site.links.scholar, icon: <IoSchool />, label: 'Scholar' },
+    { href: site.links.github, icon: <IoLogoGithub />, label: 'GitHub' },
+    { href: site.links.linkedin, icon: <IoLogoLinkedin />, label: 'LinkedIn' },
+    { href: site.links.huggingface, icon: <IoCube />, label: 'Hugging Face' }
+  ]
+
   return (
     <Layout>
-      <Container>
-        <Box display={{ md: 'flex' }}>
-          <Box flexGrow={1}>
-            <Heading as="h2" variant="page-title">
-              {site.name}
-            </Heading>
-            <p>
-              <T en={site.tagline} zh="MBZUAI 机器学习专业博士生" />
-            </p>
-          </Box>
-          <Box
-            flexShrink={0}
-            mt={{ base: 4, md: 0 }}
-            ml={{ md: 6 }}
-            textAlign="center"
-          >
-            <Box
-              borderColor="whiteAlpha.800"
-              borderWidth={2}
-              borderStyle="solid"
-              w="100px"
-              h="100px"
-              display="inline-block"
-              borderRadius="full"
-              overflow="hidden"
-            >
-              <Image
-                src={profileImage}
-                alt={tr({ en: 'Profile image', zh: '个人照片' })}
-                width="100"
-                height="100"
-              />
-            </Box>
-          </Box>
-        </Box>
+      <section className="about-grid">
+        <aside className="profile">
+          <img
+            src={profileImage.src}
+            alt={tr({
+              en: 'Portrait of Abhijit Das',
+              zh: 'Abhijit Das 的照片'
+            })}
+          />
 
-        <Section delay={0.1}>
-          <Heading as="h3" variant="section-title">
-            <T en="Work" zh="工作" />
-          </Heading>
-          <Paragraph>
-            <T
-              en={
-                <>
-                  Abhijit is a PhD student in Machine Learning at MBZUAI in Abu
-                  Dhabi, supervised by <A href={razzak}>Prof. Imran Razzak</A>{' '}
-                  and <A href={lukas}>Prof. Nils Lukas</A>, and co-founder and
-                  CTO of <MedOS />. He also collaborates with{' '}
+          <div className="contact">
+            <h2>
+              <T en="Contact" zh="联系方式" />
+            </h2>
+            <div className="group">
+              <span className="tag tag-academic">
+                <T en="Academic" zh="学术" />
+              </span>
+              <p>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </p>
+              <p>
+                🏫 <A href={mbzuai}>MBZUAI, Abu Dhabi, UAE</A>
+              </p>
+            </div>
+            <div className="group">
+              <span className="tag tag-startup">
+                <T en="Startup" zh="创业" />
+              </span>
+              <p>
+                🚀 <A href={medos}>MedOS, UAE</A>
+              </p>
+            </div>
+            <p className="note">
+              <T
+                en="Company inquiries go through the MedOS website."
+                zh="公司相关事宜请通过 MedOS 网站联系。"
+              />
+            </p>
+          </div>
+
+          <div>
+            <h2>
+              <T en="Career" zh="履历" />
+            </h2>
+            <table className="career">
+              <tbody>
+                {career.map(([when, role, place]) => (
+                  <tr key={when + place}>
+                    <td className="when">{when}</td>
+                    <td>
+                      {tr(role)}
+                      <br />
+                      <i>{place}</i>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </aside>
+
+        <div className="info">
+          <T
+            en={
+              <>
+                <p>
+                  Hi, I&apos;m Abhijit. I&apos;m a <strong>PhD student</strong>{' '}
+                  in Machine Learning at <A href={mbzuai}>MBZUAI</A> in Abu
+                  Dhabi, advised by <A href={razzak}>Prof. Imran Razzak</A> and{' '}
+                  <A href={lukas}>Prof. Nils Lukas</A>. I work on{' '}
+                  <strong>AI that can be held to account</strong>: models whose
+                  answers can be traced back to the evidence they were given,
+                  and agents whose outputs can be traced back to their source.
+                </p>
+                <p>
+                  My research has three threads:{' '}
+                  <In href="/works/grounding-reasoning/">
+                    grounding and reasoning in multimodal LLMs
+                  </In>
+                  ,{' '}
+                  <In href="/works/watermarking/">
+                    provenance and attribution in multi-agent systems
+                  </In>
+                  , and <In href="/works/digital-twins/">digital twins</In>.
+                  Much of my published work applies these ideas to medical
+                  imaging, at venues including EMNLP, ECCV and MICCAI. I
+                  collaborate with{' '}
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
                   Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
-                  Johns Hopkins University. His research is about AI that can be
-                  held to account, in three threads: grounding and reasoning in
-                  multimodal LLMs, so that a model&apos;s answers can be traced
-                  back to the evidence it was given; provenance and attribution
-                  in multi-agent systems, so that content and actions can be
-                  traced back to the agent responsible; and digital twins, so
-                  that predictions about a patient can be tested before anyone
-                  acts on them. Much of his published work applies these ideas
-                  to medical imaging. Before the PhD he was an AI Researcher at
-                  GE Healthcare India.
-                </>
-              }
-              zh={
-                <>
-                  Abhijit
-                  是阿布扎比穆罕默德·本·扎耶德人工智能大学（MBZUAI）机器学习专业的博士生，导师为{' '}
+                  Johns Hopkins University.
+                </p>
+                <p>
+                  I co-founded <In href="/startup/">MedOS</In>, a startup
+                  building medical agentic AI. Before the PhD I spent three
+                  years building clinical AI systems, most recently as an AI
+                  Researcher at GE HealthCare.
+                </p>
+              </>
+            }
+            zh={
+              <>
+                <p>
+                  你好，我是 Abhijit。我是阿布扎比 <A href={mbzuai}>MBZUAI</A>{' '}
+                  机器学习专业的<strong>博士生</strong>，导师为{' '}
                   <A href={razzak}>Imran Razzak 教授</A>和{' '}
-                  <A href={lukas}>Nils Lukas 教授</A>，同时是 <MedOS />{' '}
-                  的联合创始人兼首席技术官（CTO）。他还与哈佛医学院的{' '}
+                  <A href={lukas}>Nils Lukas 教授</A>。我研究
+                  <strong>可问责的 AI</strong>
+                  ：让模型的回答能够追溯到其所依据的证据，让智能体的输出能够追溯到其来源。
+                </p>
+                <p>
+                  我的研究包括三个方向：
+                  <In href="/works/grounding-reasoning/">
+                    多模态大语言模型中的定位与推理
+                  </In>
+                  、
+                  <In href="/works/watermarking/">
+                    多智能体系统中的溯源与归因
+                  </In>
+                  ，以及 <In href="/works/digital-twins/">数字孪生</In>
+                  。我已发表的工作大多将这些思路应用于医学影像，发表于
+                  EMNLP、ECCV 和 MICCAI 等会议。我与哈佛医学院的{' '}
                   <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究。他的研究关注可问责的
-                  AI，包括三个方向：多模态大语言模型中的视觉定位（grounding）与推理，使模型的回答能够追溯到其所依据的证据；多智能体系统中的溯源与归因，使内容和行为能够追溯到负责的智能体；以及数字孪生，使针对患者的预测在付诸行动之前可以先行检验。他已发表的工作大多将这些思路应用于医学影像。攻读博士之前，他曾在
-                  GE 医疗印度担任 AI 研究员。
-                </>
-              }
-            />
-          </Paragraph>
-          <Box align="center" my={4}>
-            <Button
-              as={NextLink}
-              href="/publications/"
-              scroll={false}
-              rightIcon={<ChevronRightIcon />}
-              colorScheme="teal"
-              mr={3}
-            >
-              <T en="Publications" zh="论文" />
-            </Button>
-            <Button
-              as={NextLink}
-              href="/works/"
-              scroll={false}
-              rightIcon={<ChevronRightIcon />}
-              colorScheme="teal"
-              variant="outline"
-            >
-              <T en="Projects" zh="研究项目" />
-            </Button>
-          </Box>
-        </Section>
+                  开展合作研究。
+                </p>
+                <p>
+                  我联合创立了 <In href="/startup/">MedOS</In>
+                  ，一家构建医疗智能体 AI
+                  的初创公司。攻读博士之前，我有三年构建临床 AI
+                  系统的经验，最近一份工作是 GE 医疗的 AI 研究员。
+                </p>
+              </>
+            }
+          />
 
-        <Section delay={0.15}>
-          <Heading as="h3" variant="section-title">
-            <T en="News" zh="最新动态" />
-          </Heading>
-          <List styleType="disc" pl={5} spacing={1}>
-            {news.map(({ id, en, zh }) => (
-              <ListItem key={id}>
-                <T en={en} zh={zh} />
-              </ListItem>
+          <div className="pills">
+            {pills.map(p => (
+              <a
+                key={p.label}
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {p.icon} {p.label}
+              </a>
             ))}
-          </List>
-        </Section>
+            <NextLink href="/cv/" scroll={false}>
+              <IoDocumentText /> <T en="CV" zh="简历" />
+            </NextLink>
+          </div>
 
-        <Section delay={0.2}>
-          <Heading as="h3" variant="section-title">
-            <T en="Bio" zh="履历" />
-          </Heading>
-          <BioSection>
-            <BioYear>
-              <T en="2026 to 2029" zh="2026–2029" />
-            </BioYear>
-            <T en="PhD student, MBZUAI" zh="博士生，MBZUAI" />
-          </BioSection>
-          <BioSection>
-            <BioYear>
-              <T en="2026 to present" zh="2026 至今" />
-            </BioYear>
-            <T
-              en={
-                <>
-                  Co-founder and CTO,{' '}
-                  <A href="https://medos.tech/">MedOS Limited</A>, UAE
-                </>
-              }
-              zh={
-                <>
-                  联合创始人兼 CTO，
-                  <A href="https://medos.tech/">MedOS Limited</A>
-                  ，阿联酋
-                </>
-              }
-            />
-          </BioSection>
-          <BioSection>
-            <BioYear>
-              <T en="2026 to present" zh="2026 至今" />
-            </BioYear>
-            <T
-              en={
-                <>
-                  Research collaboration with{' '}
-                  <A href={rajpurkar}>Prof. Pranav Rajpurkar</A>, HMS
-                </>
-              }
-              zh={
-                <>
-                  研究合作：<A href={rajpurkar}>Pranav Rajpurkar 教授</A>
-                  ，哈佛医学院
-                </>
-              }
-            />
-          </BioSection>
-          <BioSection>
-            <BioYear>
-              <T en="2026 to present" zh="2026 至今" />
-            </BioYear>
-            <T
-              en={
-                <>
-                  Research collaboration with{' '}
-                  <A href={zhou}>Prof. Zongwei Zhou</A>, JHU
-                </>
-              }
-              zh={
-                <>
-                  研究合作：<A href={zhou}>Zongwei Zhou 教授</A>
-                  ，约翰斯·霍普金斯大学
-                </>
-              }
-            />
-          </BioSection>
-          <BioSection>
-            <BioYear>
-              <T en="Prior" zh="此前" />
-            </BioYear>
-            <T
-              en="AI Researcher, GE Healthcare India"
-              zh="AI 研究员，GE 医疗印度"
-            />
-          </BioSection>
-        </Section>
-
-        <Section delay={0.3}>
-          <Heading as="h3" variant="section-title">
-            <T en="Interests" zh="研究兴趣" />
-          </Heading>
-          <Wrap spacing={2}>
-            {interests.map(topic => (
-              <WrapItem key={topic.en}>
-                <Tag size="md" variant="subtle" colorScheme="teal">
-                  {tr(topic)}
-                </Tag>
-              </WrapItem>
+          <h2 className="sec-h">
+            <T en="Latest News" zh="最新动态" />
+          </h2>
+          <div className="news-list">
+            {news.map(n => (
+              <div className="news-item" key={n.id}>
+                <span className="when">{n.when}</span>
+                <span>{tr({ en: n.en, zh: n.zh })}</span>
+              </div>
             ))}
-          </Wrap>
-        </Section>
+          </div>
+        </div>
+      </section>
 
-        <Section delay={0.3}>
-          <Heading as="h3" variant="section-title">
-            <T en="On the web" zh="相关链接" />
-          </Heading>
-          <List>
-            {webLinks.map(({ href, icon, label }) => (
-              <ListItem key={href}>
-                <Link href={href} target="_blank">
-                  <Button variant="ghost" colorScheme="teal" leftIcon={icon}>
-                    {tr(label)}
-                  </Button>
-                </Link>
-              </ListItem>
-            ))}
-          </List>
-        </Section>
-      </Container>
+      <section style={{ marginTop: '2.75rem' }}>
+        <h2 className="sec-h">
+          <T en="Research map" zh="研究图谱" />
+          <small>
+            <T
+              en={`${map.papers} papers in ${map.topics} topics, ${map.from} to ${map.to}`}
+              zh={`${map.topics} 个主题下的 ${map.papers} 篇论文，${map.from}–${map.to}`}
+            />
+          </small>
+        </h2>
+        <ResearchMap />
+      </section>
     </Layout>
   )
 }
