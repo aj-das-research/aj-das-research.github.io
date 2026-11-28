@@ -32,12 +32,11 @@ const In = ({ href, children }) => (
   </NextLink>
 )
 
-// Newest first: [years, role (en, zh), place].
+// Newest first: [years, role (en, zh), place]. Kept to five rows; the full
+// history is on the CV page.
 const career = [
   ['2026–now', { en: 'PhD student', zh: '博士生' }, 'MBZUAI'],
   ['2026–now', { en: 'Co-founder and CTO', zh: '联合创始人兼 CTO' }, 'MedOS'],
-  ['2026', { en: 'Research Engineer', zh: '研究工程师' }, 'MBZUAI'],
-  ['2025–26', { en: 'AI Engineer', zh: 'AI 工程师' }, 'Innovxcare AI'],
   ['2025', { en: 'AI Researcher', zh: 'AI 研究员' }, 'GE HealthCare'],
   [
     '2023–24',
