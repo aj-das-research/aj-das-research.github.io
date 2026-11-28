@@ -183,7 +183,9 @@ const css = `
 /* Research map */
 .rmap{margin-top:.4rem;overflow-x:auto;}
 .rmap-grid{position:relative;display:grid;grid-template-columns:2.4rem repeat(var(--cols),minmax(160px,1fr));min-width:700px;}
-.rmap-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;}
+.rmap-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0;}
+.rmap-cell,.rmap-topic,.rmap-year{position:relative;z-index:1;}
+.rmap-links{opacity:.85;}
 .rmap-topic{padding:0 .9rem .7rem 0;}
 .rmap-topic h3{font-family:'Source Serif 4',Georgia,serif;font-size:1rem;font-weight:600;color:#131A1D;margin:0;}
 .rmap-topic h3 span{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:400;color:#5A6468;margin-left:.35rem;}
@@ -195,7 +197,21 @@ const css = `
 .rmap-cell a,.rmap-cell .nm{color:#131A1D;font-weight:500;text-decoration:none;}
 .rmap-cell a:hover{color:#1D5C6E;text-decoration:underline;}
 .rmap-cell .what{color:#5A6468;margin-left:.4rem;font-size:.76rem;}
-.rmap-legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:.8rem;font-size:.78rem;color:#485256;}
+.rmap-cell li{cursor:default;transition:opacity .15s ease;outline:none;}
+.rmap.has-hover .rmap-cell li:not(.is-on){opacity:.28;}
+.rmap-cell li.is-self a,.rmap-cell li.is-self .nm{color:#1D5C6E;font-weight:600;}
+.rmap-lines path,.rmap-lines circle{transition:opacity .15s ease;}
+.rmap-links path{animation:figflow 1.2s linear infinite;}
+.rmap-foot{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:1rem 1.5rem;align-items:start;margin-top:.8rem;}
+.rmap-legend{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;color:#485256;}
+.rmap-card{min-height:7.2rem;padding:.7rem .85rem;border:1px solid #E2E7E8;border-radius:8px;background:rgba(250,250,248,.92);font-size:.82rem;line-height:1.45;}
+.rmap-card.on{border-color:#BFD5DB;box-shadow:0 4px 18px rgba(19,26,29,.07);}
+.rmap-card .ttl{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:.95rem;line-height:1.3;color:#131A1D;}
+.rmap-card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.35rem 0;color:#5A6468;font-size:.76rem;}
+.rmap-card p{margin:0;color:#485256;}
+.rmap-card .hint{color:#646E73;font-style:italic;}
+@media (max-width:700px){.rmap-foot{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion:reduce){.rmap-links path{animation:none;}}
 
 /* Publication list */
 .pub-row{display:grid;grid-template-columns:3.4rem 1fr;gap:0 .75rem;padding:1rem 0;border-top:1px solid #E2E7E8;}

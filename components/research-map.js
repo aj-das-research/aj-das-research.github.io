@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import topics from '../lib/research-map'
+import projects from '../lib/projects'
 import { T, useLang, useTr } from '../lib/i18n'
 
 // Papers by topic (columns) and year (rows). Inside a topic every line of
@@ -11,6 +12,33 @@ const LEFT = 6 // x of lane 0 inside a topic column, px
 const INK = '#131A1D'
 const LINE = '#B4BEC2'
 
+const ACCENT = '#1D5C6E'
+const BRIGHT = '#3B8595'
+
+// Text for the card: the paper's own note, or its entry on the project pages.
+const workText = {}
+projects.forEach(pr =>
+  pr.work.forEach(x => {
+    workText[typeof x.name === 'string' ? x.name : x.name.en] = x.text
+  })
+)
+const noteOf = p => p.note || workText[p.ref || p.name]
+// "Title (Venue)" -> ["Title", "Venue"]
+const splitTitle = p => {
+  const m = (p.title || p.name).match(/^(.*) \(([^()]*)\)$/)
+  return m ? [m[1], m[2]] : [p.title || p.name, null]
+}
+// Links work both ways.
+const linked = {}
+topics.forEach(t =>
+  t.papers.forEach(p =>
+    (p.related || []).forEach(r => {
+      ;(linked[p.name] = linked[p.name] || new Set()).add(r)
+      ;(linked[r] = linked[r] || new Set()).add(p.name)
+    })
+  )
+)
+
 const lanesOf = t => Math.max(...t.papers.map(p => p.lane)) + 1
 const padOf = t => LEFT + (lanesOf(t) - 1) * LANE + 15
 
@@ -19,6 +47,7 @@ const ResearchMap = () => {
   const { lang } = useLang()
   const grid = useRef(null)
   const [geo, setGeo] = useState(null)
+  const [hover, setHover] = useState(null)
   const all = topics.flatMap(t => t.papers)
   const years = [...new Set(all.map(p => p.year))].sort((a, b) => b - a)
 
@@ -34,6 +63,7 @@ const ResearchMap = () => {
         return {
           t: Number(li.dataset.t),
           lane,
+          k: li.dataset.k,
           open: li.dataset.open === '1',
           x: cell.left - box.left + LEFT + lane * LANE,
           y: mark.top - box.top + mark.height / 2
@@ -72,14 +102,50 @@ const ResearchMap = () => {
           }
         }
         if (pts.length > 1 || parentLane !== undefined) {
-          paths.push(<path key={`${ti}-${lane}`} d={d} />)
+          const on = hover && pts.some(p => p.k === hover)
+          paths.push(
+            <path
+              key={`${ti}-${lane}`}
+              d={d}
+              stroke={on ? ACCENT : undefined}
+              opacity={hover && !on ? 0.3 : 1}
+            />
+          )
         }
       }
     })
   }
 
+  const near = hover ? linked[hover] || new Set() : new Set()
+  const isOn = k => !hover || k === hover || near.has(k)
+  const links = []
+  if (geo && hover) {
+    const from = geo.points.find(p => p.k === hover)
+    geo.points
+      .filter(p => near.has(p.k))
+      .forEach(to => {
+        const mid = (from.x + to.x) / 2
+        links.push(
+          <path
+            key={to.k}
+            d={
+              from.t === to.t
+                ? `M ${from.x} ${from.y} C ${from.x - 26} ${from.y}, ${to.x - 26} ${to.y}, ${to.x} ${to.y}`
+                : `M ${from.x} ${from.y} C ${mid} ${from.y}, ${mid} ${to.y}, ${to.x} ${to.y}`
+            }
+          />
+        )
+      })
+  }
+  const shown = hover && all.find(p => p.name === hover)
+  const shownTopic = shown && topics.find(t => t.papers.includes(shown))
+
   return (
-    <figure className="rmap" aria-label="Map of my papers by topic and year">
+    <figure
+      className={hover ? 'rmap has-hover' : 'rmap'}
+      aria-label="Map of my papers by topic and year"
+      onMouseLeave={() => setHover(null)}
+    >
       <div className="rmap-grid" ref={grid} style={{ '--cols': topics.length }}>
         {geo && (
           <svg
@@ -96,21 +162,28 @@ const ResearchMap = () => {
             >
               {paths}
             </g>
-            {geo.points.map((p, i) =>
-              p.open ? (
-                <circle
-                  key={i}
-                  cx={p.x}
-                  cy={p.y}
-                  r="3.7"
-                  fill="#FAFAF8"
-                  stroke={INK}
-                  strokeWidth="1.5"
-                />
-              ) : (
-                <circle key={i} cx={p.x} cy={p.y} r="3.5" fill={INK} />
-              )
-            )}
+            <g
+              fill="none"
+              stroke={BRIGHT}
+              strokeWidth="1.4"
+              strokeDasharray="2 4"
+              strokeLinecap="round"
+              className="rmap-links"
+            >
+              {links}
+            </g>
+            {geo.points.map((p, i) => (
+              <circle
+                key={i}
+                cx={p.x}
+                cy={p.y}
+                r={p.k === hover ? 4.6 : p.open ? 3.7 : 3.5}
+                fill={p.open ? '#FAFAF8' : p.k === hover ? ACCENT : INK}
+                stroke={p.open ? (p.k === hover ? ACCENT : INK) : 'none'}
+                strokeWidth="1.5"
+                opacity={isOn(p.k) ? 1 : 0.25}
+              />
+            ))}
           </svg>
         )}
 
@@ -141,6 +214,19 @@ const ResearchMap = () => {
                   <li
                     key={p.name}
                     data-t={ti}
+                    data-k={p.name}
+                    className={
+                      hover === p.name
+                        ? 'is-on is-self'
+                        : isOn(p.name)
+                          ? 'is-on'
+                          : undefined
+                    }
+                    tabIndex={0}
+                    onMouseEnter={() => setHover(p.name)}
+                    onFocus={() => setHover(p.name)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => setHover(p.name)}
                     data-lane={p.lane}
                     data-open={p.open ? '1' : '0'}
                   >
@@ -166,21 +252,58 @@ const ResearchMap = () => {
           ))
         ])}
       </div>
-      <figcaption className="rmap-legend">
-        <span>
-          ●{' '}
-          <T
-            en="One paper, in its topic and year"
-            zh="一篇论文，按主题与年份排列"
-          />
-        </span>
-        <span>
-          ○ <T en="Under review" zh="在审" />
-        </span>
-        <span>
-          ⎯ <T en="Papers in one line of work" zh="同一研究方向的论文" />
-        </span>
-      </figcaption>
+      <div className="rmap-foot">
+        <figcaption className="rmap-legend">
+          <span>
+            ●{' '}
+            <T
+              en="One paper, in its topic and year"
+              zh="一篇论文，按主题与年份排列"
+            />
+          </span>
+          <span>
+            ○ <T en="Under review" zh="在审" />
+          </span>
+          <span>
+            ⎯ <T en="Papers in one line of work" zh="同一研究方向的论文" />
+          </span>
+          <span>
+            ┄{' '}
+            <T
+              en="Related work elsewhere, shown when you point at a paper"
+              zh="其他方向的相关工作，指向论文时显示"
+            />
+          </span>
+        </figcaption>
+        <div
+          className={shown ? 'rmap-card on' : 'rmap-card'}
+          aria-live="polite"
+        >
+          {shown ? (
+            <>
+              <div className="ttl">{splitTitle(shown)[0]}</div>
+              <div className="meta">
+                <span className="chip">
+                  {shown.open
+                    ? tr({ en: 'Under review', zh: '在审' })
+                    : splitTitle(shown)[1]}
+                </span>
+                <span>
+                  {tr(shownTopic.name)} · {tr(shownTopic.lines[shown.lane])}
+                </span>
+              </div>
+              {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
+            </>
+          ) : (
+            <p className="hint">
+              <T
+                en="Point at a paper to see what it is and how it connects to the others."
+                zh="将鼠标指向一篇论文，查看它的内容以及与其他工作的联系。"
+              />
+            </p>
+          )}
+        </div>
+      </div>
     </figure>
   )
 }
