@@ -128,123 +128,129 @@ const ResearchMap = () => {
       aria-label="Map of my papers by topic and year"
       onMouseLeave={() => setHover(null)}
     >
-      <div className="rmap-grid" ref={grid} style={{ '--cols': topics.length }}>
-        {geo && (
-          <svg
-            className="rmap-lines"
-            width={geo.w}
-            height={geo.h}
-            aria-hidden="true"
-          >
-            <g
-              fill="none"
-              stroke={LINE}
-              strokeWidth="1.6"
-              strokeLinecap="round"
+      <div className="rmap-scroll">
+        <div
+          className="rmap-grid"
+          ref={grid}
+          style={{ '--cols': topics.length }}
+        >
+          {geo && (
+            <svg
+              className="rmap-lines"
+              width={geo.w}
+              height={geo.h}
+              aria-hidden="true"
             >
-              {paths}
-            </g>
-            {geo.points.map((p, i) => (
-              <circle
-                key={i}
-                cx={p.x}
-                cy={p.y}
-                r={
-                  p.k === hover
-                    ? 4.8
-                    : hover && near.has(p.k)
-                      ? 4.2
-                      : p.open
-                        ? 3.7
-                        : 3.5
-                }
-                fill={
-                  p.open
-                    ? '#FAFAF8'
-                    : p.k === hover
-                      ? ACCENT
+              <g
+                fill="none"
+                stroke={LINE}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              >
+                {paths}
+              </g>
+              {geo.points.map((p, i) => (
+                <circle
+                  key={i}
+                  cx={p.x}
+                  cy={p.y}
+                  r={
+                    p.k === hover
+                      ? 4.8
                       : hover && near.has(p.k)
-                        ? BRIGHT
+                        ? 4.2
+                        : p.open
+                          ? 3.7
+                          : 3.5
+                  }
+                  fill={
+                    p.open
+                      ? '#FAFAF8'
+                      : p.k === hover
+                        ? ACCENT
+                        : hover && near.has(p.k)
+                          ? BRIGHT
+                          : INK
+                  }
+                  stroke={
+                    p.open
+                      ? hover && (p.k === hover || near.has(p.k))
+                        ? ACCENT
                         : INK
-                }
-                stroke={
-                  p.open
-                    ? hover && (p.k === hover || near.has(p.k))
-                      ? ACCENT
-                      : INK
-                    : 'none'
-                }
-                strokeWidth={p.open && hover && near.has(p.k) ? 2 : 1.5}
-                opacity={isOn(p.k) ? 1 : 0.25}
-              />
-            ))}
-          </svg>
-        )}
+                      : 'none'
+                  }
+                  strokeWidth={p.open && hover && near.has(p.k) ? 2 : 1.5}
+                  opacity={isOn(p.k) ? 1 : 0.25}
+                />
+              ))}
+            </svg>
+          )}
 
-        <div />
-        {topics.map(t => (
-          <div className="rmap-topic" key={t.name.en}>
-            <h3>
-              {tr(t.name)}
-              <span>{t.papers.length}</span>
-            </h3>
-            <p>{tr(t.desc)}</p>
-          </div>
-        ))}
+          <div />
+          {topics.map(t => (
+            <div className="rmap-topic" key={t.name.en}>
+              <h3>
+                {tr(t.name)}
+                <span>{t.papers.length}</span>
+              </h3>
+              <p>{tr(t.desc)}</p>
+            </div>
+          ))}
 
-        {years.map(year => [
-          <div className="rmap-year" key={year}>
-            {year}
-          </div>,
-          ...topics.map((t, ti) => (
-            <ul
-              className="rmap-cell"
-              key={t.name.en + year}
-              style={{ '--pad': `${padOf(t)}px` }}
-            >
-              {t.papers
-                .filter(p => p.year === year)
-                .map(p => (
-                  <li
-                    key={p.name}
-                    data-t={ti}
-                    data-k={p.name}
-                    className={
-                      hover === p.name
-                        ? 'is-on is-self'
-                        : isOn(p.name)
-                          ? 'is-on'
-                          : undefined
-                    }
-                    tabIndex={0}
-                    onMouseEnter={() => setHover(p.name)}
-                    onFocus={() => setHover(p.name)}
-                    onBlur={() => setHover(null)}
-                    onClick={() => setHover(p.name)}
-                    data-lane={p.lane}
-                    data-open={p.open ? '1' : '0'}
-                  >
-                    <i className="at" />
-                    {p.href ? (
-                      <a
-                        href={p.href}
-                        title={p.title}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {p.name}
-                      </a>
-                    ) : (
-                      <span className="nm" title={p.title}>
-                        {p.name}
-                      </span>
-                    )}
-                    {p.what && <span className="what">{p.what}</span>}
-                  </li>
-                ))}
-            </ul>
-          ))
-        ])}
+          {years.map(year => [
+            <div className="rmap-year" key={year}>
+              {year}
+            </div>,
+            ...topics.map((t, ti) => (
+              <ul
+                className="rmap-cell"
+                key={t.name.en + year}
+                style={{ '--pad': `${padOf(t)}px` }}
+              >
+                {t.papers
+                  .filter(p => p.year === year)
+                  .map(p => (
+                    <li
+                      key={p.name}
+                      data-t={ti}
+                      data-k={p.name}
+                      className={
+                        hover === p.name
+                          ? 'is-on is-self'
+                          : isOn(p.name)
+                            ? 'is-on'
+                            : undefined
+                      }
+                      tabIndex={0}
+                      onMouseEnter={() => setHover(p.name)}
+                      onFocus={() => setHover(p.name)}
+                      onBlur={() => setHover(null)}
+                      onClick={() => setHover(p.name)}
+                      data-lane={p.lane}
+                      data-open={p.open ? '1' : '0'}
+                    >
+                      <i className="at" />
+                      {p.href ? (
+                        <a
+                          href={p.href}
+                          title={p.title}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {p.name}
+                        </a>
+                      ) : (
+                        <span className="nm" title={p.title}>
+                          {p.name}
+                        </span>
+                      )}
+                      {p.what && <span className="what">{p.what}</span>}
+                    </li>
+                  ))}
+              </ul>
+            ))
+          ])}
+        </div>
       </div>
       <div className="rmap-foot">
         <figcaption className="rmap-legend">
@@ -258,44 +264,23 @@ const ResearchMap = () => {
           <span>
             ○ <T en="Under review" zh="在审" />
           </span>
-          <span>
-            ⎯ <T en="Papers in one line of work" zh="同一研究方向的论文" />
-          </span>
-          <span>
-            <T
-              en="Point at a paper: related work stays lit"
-              zh="指向一篇论文：相关工作保持高亮"
-            />
-          </span>
         </figcaption>
-        <div
-          className={shown ? 'rmap-card on' : 'rmap-card'}
-          aria-live="polite"
-        >
-          {shown ? (
-            <>
-              <div className="ttl">{splitTitle(shown)[0]}</div>
-              <div className="meta">
-                <span className="chip">
-                  {shown.open
-                    ? tr({ en: 'Under review', zh: '在审' })
-                    : splitTitle(shown)[1]}
-                </span>
-                <span>
-                  {tr(shownTopic.name)} · {tr(shownTopic.lines[shown.lane])}
-                </span>
-              </div>
-              {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
-            </>
-          ) : (
-            <p className="hint">
-              <T
-                en="Point at a paper to see what it is and how it connects to the others."
-                zh="将鼠标指向一篇论文，查看它的内容以及与其他工作的联系。"
-              />
-            </p>
-          )}
-        </div>
+        {shown && (
+          <div className="rmap-card" role="status">
+            <div className="ttl">{splitTitle(shown)[0]}</div>
+            <div className="meta">
+              <span className="chip">
+                {shown.open
+                  ? tr({ en: 'Under review', zh: '在审' })
+                  : splitTitle(shown)[1]}
+              </span>
+              <span>
+                {tr(shownTopic.name)} · {tr(shownTopic.lines[shown.lane])}
+              </span>
+            </div>
+            {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
+          </div>
+        )}
       </div>
     </figure>
   )

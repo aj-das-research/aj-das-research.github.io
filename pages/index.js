@@ -130,32 +130,23 @@ const Home = () => {
                   in Machine Learning at <A href={mbzuai}>MBZUAI</A> in Abu
                   Dhabi, advised by <A href={razzak}>Prof. Imran Razzak</A> and{' '}
                   <A href={lukas}>Prof. Nils Lukas</A>. I work on{' '}
-                  <In href="/works/grounding-reasoning/">
-                    hallucination and grounding in medical vision-language
-                    models
-                  </In>
-                  ,{' '}
-                  <In href="/works/3d-medical-imaging/">
-                    3D CT and MR foundation models
-                  </In>
-                  ,{' '}
-                  <In href="/works/models-that-check/">
-                    self-improving multi-agent systems
-                  </In>
-                  , and{' '}
-                  <In href="/works/watermarking/">
-                    provenance and attribution for AI agents
-                  </In>
-                  .
+                  <strong>grounding, reliability and provenance</strong> in
+                  medical vision-language models and multi-agent systems.
                 </p>
                 <p>
-                  The common thread is tracing an output back to what caused it:
-                  a finding to a region of the scan, a passage to the agent that
-                  wrote it, a gain to the change that produced it. My papers
-                  appear at <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
-                  <strong>MICCAI</strong>, on decoding-time hallucination
-                  control, test-time adaptation and out-of-distribution
-                  detection, and reinforcement-learning post-training.
+                  A finding should{' '}
+                  <In href="/works/grounding-reasoning/">depend on the scan</In>
+                  , in 2D images and in{' '}
+                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>. A
+                  model should know when not to answer, and adapt only when the
+                  update is shown to help. When{' '}
+                  <In href="/works/models-that-check/">
+                    several models work together
+                  </In>
+                  , it should be clear{' '}
+                  <In href="/works/watermarking/">which one wrote what</In>. My
+                  papers on these appear at <strong>EMNLP</strong>,{' '}
+                  <strong>ECCV</strong> and <strong>MICCAI</strong>.
                 </p>
                 <p>
                   I collaborate with{' '}
@@ -175,26 +166,21 @@ const Home = () => {
                   你好，我是 Abhijit。我是阿布扎比 <A href={mbzuai}>MBZUAI</A>{' '}
                   机器学习专业的<strong>博士生</strong>，导师为{' '}
                   <A href={razzak}>Imran Razzak 教授</A>和{' '}
-                  <A href={lukas}>Nils Lukas 教授</A>。我的研究方向包括
-                  <In href="/works/grounding-reasoning/">
-                    医学视觉语言模型中的幻觉与定位
-                  </In>
-                  、
-                  <In href="/works/3d-medical-imaging/">
-                    三维 CT 与 MR 基础模型
-                  </In>
-                  、
-                  <In href="/works/models-that-check/">
-                    自我改进的多智能体系统
-                  </In>
-                  ，以及
-                  <In href="/works/watermarking/">AI 智能体的溯源与归因</In>。
+                  <A href={lukas}>Nils Lukas 教授</A>
+                  。我研究医学视觉语言模型与多智能体系统中的
+                  <strong>定位、可靠性与溯源</strong>。
                 </p>
                 <p>
-                  贯穿其中的主线是把输出追溯到它的成因：一项发现对应影像中的某个区域，一段内容对应写下它的智能体，一次提升对应带来它的改动。我的论文发表于{' '}
-                  <strong>EMNLP</strong>、<strong>ECCV</strong> 和{' '}
-                  <strong>MICCAI</strong>
-                  ，内容涉及解码阶段的幻觉抑制、测试时适应与分布外检测，以及基于强化学习的后训练。
+                  模型报告的每一项发现都应当
+                  <In href="/works/grounding-reasoning/">以影像为依据</In>
+                  ，无论是二维图像还是
+                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>
+                  。模型应当知道何时不该作答，并且只在更新被证明有益时才进行适应。当
+                  <In href="/works/models-that-check/">多个模型协同工作</In>
+                  时，应当清楚
+                  <In href="/works/watermarking/">哪一部分出自谁手</In>
+                  。相关论文发表于 <strong>EMNLP</strong>、<strong>ECCV</strong>{' '}
+                  和 <strong>MICCAI</strong>。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>

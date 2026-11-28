@@ -15,14 +15,14 @@ const Works = () => {
     <Layout title={tr({ en: 'Projects', zh: '研究项目' })}>
       <h1 className="page-title">
         <T
-          en="Traceable medical AI, from one model to many"
-          zh="可追溯的医疗 AI：从单个模型到多个模型"
+          en="Grounding, reliability and provenance in medical AI"
+          zh="医疗 AI 中的定位、可靠性与溯源"
         />
       </h1>
       <p className="page-lead">
         <T
-          en="One question runs through my work: what caused this output? Follow the line down. Each numbered project grows out of the one before it, and each branch is a line of work with its papers."
-          zh="我的研究贯穿着同一个问题：这个输出是由什么造成的？沿着主线向下看：每个编号项目都由前一个生长而来，每条分支是一个研究方向及其论文。"
+          en="I work on grounding, reliability and provenance in medical vision-language models and multi-agent systems. Follow the line down: each numbered project grows out of the one before it, and each branch is a line of work with its papers."
+          zh="我研究医学视觉语言模型与多智能体系统中的定位、可靠性与溯源。沿着主线向下看：每个编号项目都由前一个生长而来，每条分支是一个研究方向及其论文。"
         />
       </p>
 
