@@ -46,12 +46,12 @@ const css = `
   font:inherit;color:#485256;padding:.3rem .8rem;border-radius:999px;transition:color .2s;white-space:nowrap;}
 .cv-switch button[aria-pressed="true"]{color:#FAFAF8;}
 .cv-switch .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
-  background:#0A6FD0;border-radius:999px;transition:transform .25s cubic-bezier(.3,.7,.3,1);}
+  background:#0B559F;border-radius:999px;transition:transform .25s cubic-bezier(.3,.7,.3,1);}
 .cv-switch[data-view="short"] .knob{transform:translateX(100%);}
-.cv-btn{display:inline-flex;align-items:center;gap:.45rem;background:#0A6FD0;color:#FAFAF8 !important;
+.cv-btn{display:inline-flex;align-items:center;gap:.45rem;background:#0B559F;color:#FAFAF8 !important;
   border-radius:999px;padding:.42rem .95rem;font-size:.82rem;font-weight:600;text-decoration:none !important;
   transition:background .15s,transform .05s;}
-.cv-btn:hover{background:#0858A8;}
+.cv-btn:hover{background:#0A4480;}
 .cv-btn:active{transform:translateY(1px);}
 
 /* The sheet */

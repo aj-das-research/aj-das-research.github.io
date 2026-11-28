@@ -7,7 +7,6 @@ const items = [
   { href: '/', en: 'About', zh: '关于' },
   { href: '/publications/', en: 'Publications', zh: '论文' },
   { href: '/works/', en: 'Projects', zh: '研究项目' },
-  { href: '/tools/', en: 'Tools', zh: '工具' },
   { href: '/startup/', en: 'Startup', zh: '创业', startup: true },
   { href: '/cv/', en: 'CV', zh: '简历' }
 ]

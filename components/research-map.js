@@ -13,8 +13,8 @@ const LEFT = 6 // x of lane 0 inside a topic column, px
 const INK = '#131A1D'
 const LINE = '#B4BEC2'
 
-const ACCENT = '#0A6FD0'
-const BRIGHT = '#0183ED'
+const ACCENT = '#0B559F'
+const BRIGHT = '#1A6BB8'
 
 // Text for the card: the paper's own note, or its entry on the project pages.
 const workText = {}

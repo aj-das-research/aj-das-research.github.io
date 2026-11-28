@@ -123,11 +123,7 @@ const Works = () => {
               <NextLink href="/startup/" scroll={false}>
                 MedOS
               </NextLink>
-              , the startup I co-founded, and the code we release is on the{' '}
-              <NextLink href="/tools/" scroll={false}>
-                Tools
-              </NextLink>{' '}
-              page.
+              , the startup I co-founded.
             </>
           }
           zh={
@@ -136,11 +132,7 @@ const Works = () => {
               <NextLink href="/startup/" scroll={false}>
                 MedOS
               </NextLink>{' '}
-              与临床工作相结合；我们发布的代码见
-              <NextLink href="/tools/" scroll={false}>
-                工具
-              </NextLink>
-              页面。
+              与临床工作相结合。
             </>
           }
         />
