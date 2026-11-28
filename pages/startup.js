@@ -59,8 +59,8 @@ const Startup = () => {
           </div>
           <p className="startup-note">
             <T
-              en="Company and product inquiries go through the MedOS website. Academic mail goes to my university address."
-              zh="公司与产品相关事宜请通过 MedOS 网站联系；学术邮件请发送至我的大学邮箱。"
+              en="Company and product inquiries go through the MedOS Limited website. Academic mail goes to my university address."
+              zh="公司与产品相关事宜请通过 MedOS Limited 网站联系；学术邮件请发送至我的大学邮箱。"
             />
           </p>
         </div>
@@ -97,8 +97,8 @@ const Startup = () => {
       <div className="prose">
         <p>
           <T
-            en="MedOS is where the research meets clinical practice. A report drafted by a model is useful only if a radiologist can check each finding against the image, which is the grounding problem I study. A record assembled by several AI agents is trustworthy only if every entry can be traced to its source, which is the provenance problem."
-            zh="MedOS 是我的研究与临床实践相结合的地方。模型起草的报告，只有当放射科医生能够对照影像核查每一项发现时才有用，这正是我研究的定位问题；由多个 AI 智能体汇集而成的健康记录，只有当每一条内容都能追溯到来源时才值得信任，这正是溯源问题。"
+            en="MedOS Limited is where the research meets clinical practice. A report drafted by a model is useful only if a radiologist can check each finding against the image, which is the grounding problem I study. A record assembled by several AI agents is trustworthy only if every entry can be traced to its source, which is the provenance problem."
+            zh="MedOS Limited 是我的研究与临床实践相结合的地方。模型起草的报告，只有当放射科医生能够对照影像核查每一项发现时才有用，这正是我研究的定位问题；由多个 AI 智能体汇集而成的健康记录，只有当每一条内容都能追溯到来源时才值得信任，这正是溯源问题。"
           />
         </p>
       </div>

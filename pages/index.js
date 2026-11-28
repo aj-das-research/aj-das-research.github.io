@@ -36,7 +36,11 @@ const In = ({ href, children }) => (
 // history is on the CV page.
 const career = [
   ['2026–now', { en: 'PhD student', zh: '博士生' }, 'MBZUAI'],
-  ['2026–now', { en: 'Co-founder and CTO', zh: '联合创始人兼 CTO' }, 'MedOS'],
+  [
+    '2026–now',
+    { en: 'Co-founder and CTO', zh: '联合创始人兼 CTO' },
+    'MedOS Limited'
+  ],
   ['2025', { en: 'AI Researcher', zh: 'AI 研究员' }, 'GE HealthCare'],
   [
     '2023–24',
@@ -88,13 +92,13 @@ const Home = () => {
                 <T en="Startup" zh="创业" />
               </span>
               <p>
-                🚀 <A href={medos}>MedOS, UAE</A>
+                🚀 <A href={medos}>MedOS Limited, UAE</A>
               </p>
             </div>
             <p className="note">
               <T
-                en="Company inquiries go through the MedOS website."
-                zh="公司相关事宜请通过 MedOS 网站联系。"
+                en="Company inquiries go through the MedOS Limited website."
+                zh="公司相关事宜请通过 MedOS Limited 网站联系。"
               />
             </p>
           </div>
@@ -157,8 +161,8 @@ const Home = () => {
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
                   Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
                   Johns Hopkins University. I also co-founded{' '}
-                  <In href="/startup/">MedOS</In>, a startup building AI for
-                  clinical workflows. Before the PhD I spent three years
+                  <In href="/startup/">MedOS Limited</In>, a startup building AI
+                  for clinical workflows. Before the PhD I spent three years
                   building clinical AI systems, most recently as an AI
                   Researcher at GE HealthCare.
                 </p>
@@ -193,7 +197,8 @@ const Home = () => {
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究。我还联合创立了 <In href="/startup/">MedOS</In>
+                  开展合作研究。我还联合创立了{' '}
+                  <In href="/startup/">MedOS Limited</In>
                   ，一家为临床工作流程构建 AI
                   的初创公司。攻读博士之前，我有三年构建临床 AI
                   系统的经验，最近一份工作是 GE 医疗的 AI 研究员。

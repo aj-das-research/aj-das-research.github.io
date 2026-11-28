@@ -121,7 +121,7 @@ const Works = () => {
             <>
               The research meets clinical work at{' '}
               <NextLink href="/startup/" scroll={false}>
-                MedOS
+                MedOS Limited
               </NextLink>
               , the startup I co-founded.
             </>
@@ -130,7 +130,7 @@ const Works = () => {
             <>
               这些研究在我联合创立的初创公司{' '}
               <NextLink href="/startup/" scroll={false}>
-                MedOS
+                MedOS Limited
               </NextLink>{' '}
               与临床工作相结合。
             </>
