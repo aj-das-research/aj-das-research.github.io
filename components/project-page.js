@@ -1,6 +1,7 @@
 import NextLink from 'next/link'
 import Layout from './layouts/article'
 import projects from '../lib/projects'
+import figures from './figures'
 import { T, useTr } from '../lib/i18n'
 
 const statusLabel = {
@@ -34,6 +35,7 @@ const ProjectPage = ({ id }) => {
   const p = projects[i]
   const prev = projects[i - 1]
   const next = projects[i + 1]
+  const Figure = figures[id]
 
   return (
     <Layout title={tr(p.title)}>
@@ -50,9 +52,7 @@ const ProjectPage = ({ id }) => {
       <h1 className="page-title">{tr(p.title)}</h1>
       <p className="page-lead">{tr(p.question)}</p>
 
-      {p.image && (
-        <img className="hero-img" src={p.image.src} alt={tr(p.imageAlt)} />
-      )}
+      {Figure && <Figure />}
 
       <div className="prose">
         <p>{tr(p.intro)}</p>

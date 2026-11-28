@@ -1,7 +1,19 @@
 import NextLink from 'next/link'
 import Layout from '../components/layouts/article'
 import projects from '../lib/projects'
+import figures from '../components/figures'
 import { T, useTr } from '../lib/i18n'
+
+const Fig = ({ id }) => {
+  const F = figures[id]
+  return <F />
+}
+
+const statusLabel = {
+  'under review': { en: 'Under review', zh: '在审' },
+  'in progress': { en: 'In progress', zh: '进行中' },
+  tool: { en: 'Open-source tool', zh: '开源工具' }
+}
 
 const Works = () => {
   const tr = useTr()
@@ -15,40 +27,63 @@ const Works = () => {
       </h1>
       <p className="page-lead">
         <T
-          en="One question runs through my work: what caused this output? The four projects below answer it at growing size, from a single finding in a single scan to a system of models that improves itself."
-          zh="我的研究贯穿着同一个问题：这个输出是由什么造成的？下面四个项目在逐步扩大的范围内回答它：从单张影像中的一项发现，到一个能够自我改进的多模型系统。"
+          en="One question runs through my work: what caused this output? Follow the line down. Each numbered project grows out of the one before it, and each branch is a line of work with its papers."
+          zh="我的研究贯穿着同一个问题：这个输出是由什么造成的？沿着主线向下看：每个编号项目都由前一个生长而来，每条分支是一个研究方向及其论文。"
         />
       </p>
 
-      <ol className="steps">
-        {projects.map((p, i) => {
-          const done = p.work.filter(
-            x => x.status === 'published' || x.status === 'accepted'
-          ).length
-          const open = p.work.filter(
-            x => x.status === 'under review' || x.status === 'in progress'
-          ).length
-          return (
-            <li key={p.id}>
-              <span className="num">{i + 1}</span>
-              <NextLink
-                className="card"
-                href={`/works/${p.id}/`}
-                scroll={false}
-              >
-                <h2>{tr(p.title)}</h2>
-                <p>{tr(p.question)}</p>
-                <div className="meta">
-                  <T
-                    en={`${done} published · ${open} under review or in progress`}
-                    zh={`已发表 ${done} 项 · 在审或进行中 ${open} 项`}
-                  />
-                </div>
-              </NextLink>
-            </li>
-          )
-        })}
+      <ol className="tree">
+        {projects.map((p, i) => (
+          <li key={p.id}>
+            <span className="num">{i + 1}</span>
+            <NextLink className="head" href={`/works/${p.id}/`} scroll={false}>
+              <h2>{tr(p.title)}</h2>
+              <p>{tr(p.question)}</p>
+            </NextLink>
+            {figures[p.id] && <Fig id={p.id} />}
+
+            <ul className="twigs">
+              {p.groups.map(g => (
+                <li key={g.key}>
+                  <span className="grp">{tr(g)}</span>
+                  <ul className="leaves">
+                    {p.work
+                      .filter(x => x.group === g.key)
+                      .map(x => {
+                        const done =
+                          x.status === 'published' || x.status === 'accepted'
+                        return (
+                          <li
+                            key={tr(x.name)}
+                            className={done ? 'done' : undefined}
+                          >
+                            <span className="nm">{tr(x.name)}</span>
+                            {x.venue && <span className="chip">{x.venue}</span>}
+                            {!done && (
+                              <span className="status">
+                                {tr(statusLabel[x.status])}
+                              </span>
+                            )}
+                            <span className="tx">{tr(x.text)}</span>
+                          </li>
+                        )
+                      })}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+
+            {p.leads && <div className="leads">↓ {tr(p.leads)}</div>}
+          </li>
+        ))}
       </ol>
+
+      <p className="tree-key">
+        <span className="k done" />{' '}
+        <T en="Published or accepted" zh="已发表或已接收" />
+        <span className="k" />{' '}
+        <T en="Under review or in progress" zh="在审或进行中" />
+      </p>
 
       <h2 className="sec-h" style={{ marginTop: '1.2rem' }}>
         <T en="In practice" zh="落地" />

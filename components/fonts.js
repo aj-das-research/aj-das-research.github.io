@@ -114,18 +114,58 @@ const css = `
 .step-nav a{color:#1D5C6E;text-decoration:none;max-width:48%;}
 .step-nav a:hover{text-decoration:underline;}
 .step-nav small{display:block;color:#5A6468;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;}
-/* Projects index: the programme as a numbered path */
-.steps{list-style:none;margin:0;padding:0;position:relative;}
-.steps::before{content:'';position:absolute;left:15px;top:18px;bottom:18px;width:1.5px;background:#D2DADC;}
-.steps li{position:relative;padding:0 0 1.1rem 3rem;}
-.steps .num{position:absolute;left:0;top:.15rem;width:31px;height:31px;border-radius:50%;background:#FAFAF8;
-  border:1.5px solid #1D5C6E;color:#1D5C6E;font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center;}
-.steps a.card{display:block;padding:.85rem 1rem;border:1px solid #E2E7E8;border-radius:8px;background:rgba(250,250,248,.85);
+/* Projects index: a tree. The trunk is the programme, each numbered node a
+   project, each twig a line of work, each leaf a paper. */
+.tree{list-style:none;margin:0;padding:0;}
+.tree > li{position:relative;padding:0 0 1.5rem 3.1rem;}
+.tree > li::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:#1D5C6E;}
+.tree > li:first-child::before{top:16px;}
+.tree > li:last-child::before{bottom:auto;height:16px;}
+.tree > li:last-child{padding-bottom:.4rem;}
+.tree .num{position:absolute;left:0;top:.1rem;width:32px;height:32px;border-radius:50%;background:#1D5C6E;color:#FAFAF8;
+  font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center;z-index:1;}
+.tree a.head{display:block;padding:.75rem 1rem;border:1px solid #D2DADC;border-radius:8px;background:rgba(250,250,248,.9);
   text-decoration:none;color:inherit;transition:border-color .15s ease,background-color .15s ease;}
-.steps a.card:hover{border-color:#3B8595;background:#F4F6F6;}
-.steps h2{font-family:'Source Serif 4',Georgia,serif;font-size:1.08rem;font-weight:600;color:#131A1D;margin:0 0 .15rem;}
-.steps p{margin:0;font-size:.9rem;color:#485256;}
-.steps .meta{margin-top:.45rem;font-size:.78rem;color:#5A6468;}
+.tree a.head:hover{border-color:#3B8595;background:#F4F6F6;}
+.tree a.head h2{font-family:'Source Serif 4',Georgia,serif;font-size:1.1rem;font-weight:600;color:#131A1D;margin:0 0 .1rem;}
+.tree a.head p{margin:0;font-size:.9rem;color:#485256;}
+.tree .leads{margin:.9rem 0 0 -1.55rem;padding:.1rem .6rem;display:inline-block;background:#FAFAF8;position:relative;z-index:1;
+  font-size:.84rem;font-style:italic;color:#1D5C6E;border:1px solid #BFD5DB;border-radius:999px;}
+.twigs,.leaves{list-style:none;margin:0;padding:0;}
+.twigs{margin:0 0 0 1.1rem;}
+.twigs > li,.leaves > li{position:relative;padding:.55rem 0 0 1.5rem;}
+.twigs > li::before,.leaves > li::before{content:'';position:absolute;left:0;top:0;width:1.05rem;height:1.25rem;
+  border-left:1.5px solid #B4BEC2;border-bottom:1.5px solid #B4BEC2;border-bottom-left-radius:10px;}
+.twigs > li::after,.leaves > li::after{content:'';position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid #B4BEC2;}
+.twigs > li:last-child::after,.leaves > li:last-child::after{display:none;}
+.twigs .grp{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#485256;}
+.leaves{margin:.05rem 0 0 .35rem;}
+.leaves > li{padding-left:1.75rem;font-size:.9rem;line-height:1.45;}
+.leaves > li .nm{font-family:'Source Serif 4',Georgia,serif;font-weight:600;color:#131A1D;font-size:.98rem;margin-right:.4rem;}
+.leaves > li .nm::before{content:'';position:absolute;left:1.02rem;top:.98rem;width:8px;height:8px;border-radius:50%;
+  background:#FAFAF8;border:1.5px solid #131A1D;}
+.leaves > li.done .nm::before{background:#131A1D;}
+.leaves > li .status{margin-left:0;}
+.leaves > li .tx{display:block;color:#5A6468;font-size:.84rem;margin-top:.05rem;}
+.tree-key{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.78rem;color:#485256;margin:.2rem 0 0 3.1rem;}
+.tree-key .k{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #131A1D;background:#FAFAF8;margin-left:.8rem;}
+.tree-key .k:first-child{margin-left:0;}
+.tree-key .k.done{background:#131A1D;}
+@media (max-width:600px){.tree > li{padding-left:2.6rem;}.twigs{margin-left:.3rem;}}
+/* Figures: inline SVG in the site's colours, with slight motion */
+.fig{margin:0 0 1.25rem;padding:.6rem;border:1px solid #E2E7E8;border-radius:8px;background:rgba(250,250,248,.9);}
+.fig svg{display:block;width:100%;height:auto;}
+.tree .fig{margin:.7rem 0 .2rem;}
+.fig .flow{stroke-dasharray:5 5;animation:figflow 1.4s linear infinite;}
+.fig .pulse{animation:figpulse 2.6s ease-in-out infinite;}
+.fig .travel{animation:figtravel 2.4s ease-in-out infinite;}
+.fig .grow{transform-box:fill-box;transform-origin:50% 100%;animation:figgrow 3.2s ease-in-out infinite;}
+@keyframes figflow{to{stroke-dashoffset:-20;}}
+@keyframes figpulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+@keyframes figtravel{0%{transform:translateX(0);opacity:0;}15%{opacity:1;}85%{opacity:1;}100%{transform:translateX(var(--dx));opacity:0;}}
+@keyframes figgrow{0%,15%{transform:scaleY(.25);}60%,100%{transform:scaleY(1);}}
+@media (prefers-reduced-motion:reduce){.fig .flow,.fig .pulse,.fig .travel,.fig .grow{animation:none;}}
+
 /* Tools */
 .tool{padding:1.1rem 0;border-top:1px solid #E2E7E8;}
 .tool:first-of-type{border-top:none;padding-top:.2rem;}
