@@ -7,7 +7,6 @@ import {
   IoNewspaperOutline,
   IoBriefcaseOutline,
   IoConstructOutline,
-  IoRibbonOutline,
   IoCodeSlashOutline,
   IoMailOutline,
   IoGlobeOutline,
@@ -104,7 +103,14 @@ const css = `
   border:1px solid #cdd6e0;border-radius:.28rem;padding:.02rem .34rem;line-height:1.5;transition:background .12s,color .12s;}
 .pub-links a:hover{background:var(--link);color:#fff;border-color:var(--link);text-decoration:none;}
 
-/* One-page view: the PDF page as an image */
+/* One-page view: the same sheet, cut to fit a single A4 page */
+.cv.cv-one{height:297mm;overflow:hidden;padding:12mm 17mm;font-size:9.1pt;line-height:1.26;--tag-w:58pt;--label-w:80pt;}
+.cv.cv-one .cv-head{margin-bottom:8pt;}
+.cv.cv-one .sec{margin-bottom:6pt;}
+.cv.cv-one .pub{margin-bottom:3.5pt;}
+.cv.cv-one ul.ul{margin-bottom:.25rem;}
+@media screen and (max-width:900px){.cv.cv-one{height:auto;overflow:visible;}}
+/* (legacy image view) */
 .cv-short{width:210mm;max-width:100%;margin:0 auto;}
 .cv-short .sheet{display:block;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.06);}
 .cv-short .sheet img{display:block;width:100%;height:auto;}
@@ -162,14 +168,14 @@ const Authors = ({ authors }) =>
 
 const venueClass = tag => 'v-' + tag.toLowerCase().replace(/[^a-z].*$/, '')
 
-const Pubs = ({ items }) =>
+const Pubs = ({ items, numbered, links: showLinks }) =>
   items.map((p, i) => {
     const links = p.links || {}
     const main = links.paper || links.arXiv || links.code
     return (
       <div className="pub" key={p.title}>
         <div className="pub-meta">
-          <div className="pub-num">{items.length - i}</div>
+          {numbered && <div className="pub-num">{items.length - i}</div>}
           <div className={`pub-tag ${venueClass(p.tag)}`}>[{p.tag}]</div>
           {p.note && <div className="pub-ar">{p.note}</div>}
           {p.authors.includes(site.name + '*') && (
@@ -187,7 +193,7 @@ const Pubs = ({ items }) =>
           <div>
             <Authors authors={p.authors} />. {p.venue}.
           </div>
-          {p.links && (
+          {showLinks && p.links && (
             <div className="pub-links">
               {Object.entries(links).map(([label, href]) => (
                 <Ext key={label} href={href}>
@@ -201,7 +207,7 @@ const Pubs = ({ items }) =>
     )
   })
 
-const Entries = ({ items }) =>
+const Entries = ({ items, first }) =>
   items.map(e => (
     <div key={e.title + e.place}>
       <div className="line">
@@ -213,7 +219,7 @@ const Entries = ({ items }) =>
       </div>
       {e.notes && (
         <ul className="ul">
-          {e.notes.map(n => (
+          {(first ? e.notes.slice(0, 1) : e.notes).map(n => (
             <li key={n}>{n}</li>
           ))}
         </ul>
@@ -228,7 +234,6 @@ const sections = [
   ['journal-publications', 'Journal'],
   ['experience', 'Experience'],
   ['tools', 'Tools'],
-  ['patents', 'Patents'],
   ['skills', 'Skills']
 ]
 
@@ -236,6 +241,7 @@ const CV = () => {
   const [view, setView] = useState('full')
   const [active, setActive] = useState(sections[0][0])
   const full = view === 'full'
+  const keep = items => (full ? items : items.filter(x => x.short))
 
   // Highlight the section in view in the side rail.
   useEffect(() => {
@@ -288,25 +294,6 @@ const CV = () => {
           </a>
         </div>
 
-        {!full && (
-          <div className="cv-short">
-            <a
-              className="sheet"
-              href={cv.pdf.short}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src={cv.image.short}
-                width="1275"
-                height="1650"
-                alt="One-page CV of Abhijit Das: education, selected publications, experience, open-source tools and skills."
-              />
-            </a>
-            <p className="note">One-page CV. Click the page to open the PDF.</p>
-          </div>
-        )}
-
         {full && (
           <nav className="cv-toc" aria-label="CV sections">
             {sections.map(([id, label]) => (
@@ -321,34 +308,34 @@ const CV = () => {
           </nav>
         )}
 
-        {full && (
-          <div className="cv">
-            <header className="cv-head">
-              <div className="name">{site.name}</div>
-              <div className="subtitle">{cv.headline.en}</div>
-              <div className="contact">
-                <span className="ci">
-                  <IoMailOutline size={11} />
-                </span>
-                <a href={`mailto:${site.email}`}>{site.email}</a> •{' '}
-                <span className="ci">
-                  <IoGlobeOutline size={11} />
-                </span>
-                <a href={site.url}>{site.url.replace('https://', '')}</a> •{' '}
-                <span className="ci">
-                  <IoSchoolOutline size={11} />
-                </span>
-                <Ext href={site.links.scholar}>Google Scholar</Ext>
-              </div>
-              <div className="updated">Updated on {cv.updated.en}</div>
-            </header>
+        <div className={full ? 'cv' : 'cv cv-one'}>
+          <header className="cv-head">
+            <div className="name">{site.name}</div>
+            <div className="subtitle">{cv.headline.en}</div>
+            <div className="contact">
+              <span className="ci">
+                <IoMailOutline size={11} />
+              </span>
+              <a href={`mailto:${site.email}`}>{site.email}</a> •{' '}
+              <span className="ci">
+                <IoGlobeOutline size={11} />
+              </span>
+              <a href={site.url}>{site.url.replace('https://', '')}</a> •{' '}
+              <span className="ci">
+                <IoSchoolOutline size={11} />
+              </span>
+              <Ext href={site.links.scholar}>Google Scholar</Ext>
+            </div>
+            {full && <div className="updated">Updated on {cv.updated.en}</div>}
+          </header>
 
-            <Sec
-              id="research-interests"
-              icon={<IoBulbOutline size={12} />}
-              label="Research Interests"
-            >
-              <div>{cv.interests.lead}</div>
+          <Sec
+            id="research-interests"
+            icon={<IoBulbOutline size={12} />}
+            label="Research Interests"
+          >
+            {full && <div>{cv.interests.lead}</div>}
+            {full ? (
               <ol className="ol">
                 {cv.interests.items.map(it => (
                   <li key={it.name}>
@@ -356,87 +343,86 @@ const CV = () => {
                   </li>
                 ))}
               </ol>
-            </Sec>
+            ) : (
+              <div>{cv.interests.items.map(it => it.name).join('; ')}.</div>
+            )}
+          </Sec>
 
-            <Sec
-              id="education"
-              icon={<IoSchoolOutline size={12} />}
-              label="Education"
-            >
-              <Entries items={cv.education} />
-            </Sec>
+          <Sec
+            id="education"
+            icon={<IoSchoolOutline size={12} />}
+            label="Education"
+          >
+            <Entries items={cv.education} />
+          </Sec>
 
-            <Sec
-              id="conference-publications"
-              icon={<IoDocumentTextOutline size={12} />}
-              label="Conference Publications"
-            >
-              <div className="sec-note">* denotes equal contribution.</div>
-              <Pubs items={cv.conference} />
-            </Sec>
+          <Sec
+            id="conference-publications"
+            icon={<IoDocumentTextOutline size={12} />}
+            label={full ? 'Conference Publications' : 'Selected Publications'}
+          >
+            <div className="sec-note">
+              * denotes equal contribution.
+              {!full && ` ${cv.counts}`}
+            </div>
+            <Pubs items={keep(cv.conference)} numbered={full} links={full} />
+          </Sec>
 
+          {full && (
             <Sec
               id="journal-publications"
               icon={<IoNewspaperOutline size={12} />}
               label="Journal Publications"
             >
-              <Pubs items={cv.journal} />
+              <Pubs items={cv.journal} numbered links />
             </Sec>
+          )}
 
-            <Sec
-              id="experience"
-              icon={<IoBriefcaseOutline size={12} />}
-              label="Work Experience"
-            >
-              <Entries items={cv.experience} />
-              <div className="hd">Research collaborations</div>
-              <ul className="ul">
-                {cv.collaborations.map(c => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </Sec>
+          <Sec
+            id="experience"
+            icon={<IoBriefcaseOutline size={12} />}
+            label="Work Experience"
+          >
+            <Entries items={keep(cv.experience)} first={!full} />
+            {full && (
+              <>
+                <div className="hd">Research collaborations</div>
+                <ul className="ul">
+                  {cv.collaborations.map(c => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </Sec>
 
-            <Sec
-              id="tools"
-              icon={<IoConstructOutline size={12} />}
-              label="Open-Source Tools"
-            >
-              {cv.tools.map(t => (
-                <div className="sub" key={t.name}>
-                  <Ext href={t.href} className="hd">
-                    {t.name}
-                  </Ext>
-                  : {t.text}
-                </div>
-              ))}
-            </Sec>
+          <Sec
+            id="tools"
+            icon={<IoConstructOutline size={12} />}
+            label="Open-Source Tools"
+          >
+            {keep(cv.tools).map(t => (
+              <div className={full ? 'sub' : undefined} key={t.name}>
+                <Ext href={t.href} className="hd">
+                  {t.name}
+                </Ext>
+                : {full ? t.text : t.brief}
+              </div>
+            ))}
+          </Sec>
 
-            <Sec
-              id="patents"
-              icon={<IoRibbonOutline size={12} />}
-              label="Patents"
-            >
-              <ul className="ul">
-                {cv.patents.map(p => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </Sec>
-
-            <Sec
-              id="skills"
-              icon={<IoCodeSlashOutline size={12} />}
-              label="Skills"
-            >
-              {cv.skills.map(s => (
-                <div key={s.name}>
-                  <span className="hd">{s.name}:</span> {s.text}
-                </div>
-              ))}
-            </Sec>
-          </div>
-        )}
+          <Sec
+            id="skills"
+            icon={<IoCodeSlashOutline size={12} />}
+            label="Skills"
+          >
+            {(full ? cv.skills : cv.skills.slice(0, 2)).map(s => (
+              <div key={s.name}>
+                <span className="hd">{s.name}:</span> {s.text}
+              </div>
+            ))}
+          </Sec>
+        </div>
       </div>
     </Layout>
   )

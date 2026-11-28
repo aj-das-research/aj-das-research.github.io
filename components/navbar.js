@@ -89,6 +89,9 @@ const Navbar = props => {
           <LinkItem href="/tools/" path={path}>
             <T en="Tools" zh="工具" />
           </LinkItem>
+          <LinkItem href="/startup/" path={path}>
+            <T en="Startup" zh="创业" />
+          </LinkItem>
           <LinkItem href="/cv/" path={path}>
             <T en="CV" zh="简历" />
           </LinkItem>
@@ -130,6 +133,9 @@ const Navbar = props => {
                 </MenuItem>
                 <MenuItem as={MenuLink} href="/tools/">
                   <T en="Tools" zh="工具" />
+                </MenuItem>
+                <MenuItem as={MenuLink} href="/startup/">
+                  <T en="Startup" zh="创业" />
                 </MenuItem>
                 <MenuItem as={MenuLink} href="/cv/">
                   <T en="CV" zh="简历" />

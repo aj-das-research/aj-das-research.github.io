@@ -40,10 +40,10 @@ const questions = [
 const Work = () => {
   const tr = useTr()
   return (
-    <Layout title={tr({ en: 'Watermarking', zh: '水印' })}>
+    <Layout title={tr({ en: 'Provenance and Attribution', zh: '溯源与归因' })}>
       <Container pb={8}>
         <Title>
-          <T en="Watermarking" zh="水印" />{' '}
+          <T en="Provenance and Attribution" zh="溯源与归因" />{' '}
           <Badge>
             <T en="Research" zh="研究" />
           </Badge>

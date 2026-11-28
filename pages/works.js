@@ -33,8 +33,8 @@ const Works = () => {
             <WorkGridItem
               id="watermarking"
               title={tr({
-                en: 'Watermarking AI Generated Content',
-                zh: 'AI 生成内容水印'
+                en: 'Provenance and Attribution in Multi-Agent Systems',
+                zh: '多智能体系统中的溯源与归因'
               })}
               thumbnail={thumbWatermarking}
             />

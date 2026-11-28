@@ -35,7 +35,10 @@ const interests = [
     en: 'Grounding and Reasoning in Multimodal LLMs',
     zh: '多模态大语言模型中的定位与推理'
   },
-  { en: 'Watermarking AI Generated Content', zh: 'AI 生成内容水印' },
+  {
+    en: 'Provenance and Attribution in Multi-Agent Systems',
+    zh: '多智能体系统中的溯源与归因'
+  },
   { en: 'Digital Twins', zh: '数字孪生' }
 ]
 
@@ -49,7 +52,7 @@ const lukas = 'https://scholar.google.com/citations?user=fmlEab4AAAAJ&hl=en'
 const rajpurkar = 'https://www.pranavrajpurkar.com/'
 const zhou = 'https://www.zongweiz.com/'
 const MedOS = () => (
-  <Link as={NextLink} href="/works/medos/" scroll={false}>
+  <Link as={NextLink} href="/startup/" scroll={false}>
     MedOS Limited
   </Link>
 )
@@ -121,13 +124,16 @@ const Home = () => {
                   CTO of <MedOS />. He also collaborates with{' '}
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
                   Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
-                  Johns Hopkins University. His research has three threads:
-                  grounding and reasoning in multimodal LLMs, so that a
-                  model&apos;s answers can be traced back to the evidence it was
-                  given; watermarking AI-generated content; and digital twins.
-                  Much of his published work applies these ideas to medical
-                  imaging. Before the PhD he was an AI Researcher at GE
-                  Healthcare India.
+                  Johns Hopkins University. His research is about AI that can be
+                  held to account, in three threads: grounding and reasoning in
+                  multimodal LLMs, so that a model&apos;s answers can be traced
+                  back to the evidence it was given; provenance and attribution
+                  in multi-agent systems, so that content and actions can be
+                  traced back to the agent responsible; and digital twins, so
+                  that predictions about a patient can be tested before anyone
+                  acts on them. Much of his published work applies these ideas
+                  to medical imaging. Before the PhD he was an AI Researcher at
+                  GE Healthcare India.
                 </>
               }
               zh={
@@ -139,8 +145,8 @@ const Home = () => {
                   的联合创始人兼首席技术官（CTO）。他还与哈佛医学院的{' '}
                   <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究。他的研究包括三个方向：多模态大语言模型中的视觉定位（grounding）与推理，使模型的回答能够追溯到其所依据的证据；AI
-                  生成内容的水印技术；以及数字孪生。他已发表的工作大多将这些思路应用于医学影像。攻读博士之前，他曾在
+                  开展合作研究。他的研究关注可问责的
+                  AI，包括三个方向：多模态大语言模型中的视觉定位（grounding）与推理，使模型的回答能够追溯到其所依据的证据；多智能体系统中的溯源与归因，使内容和行为能够追溯到负责的智能体；以及数字孪生，使针对患者的预测在付诸行动之前可以先行检验。他已发表的工作大多将这些思路应用于医学影像。攻读博士之前，他曾在
                   GE 医疗印度担任 AI 研究员。
                 </>
               }
