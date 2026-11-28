@@ -32,8 +32,8 @@ const Works = () => {
         </dt>
         <dd>
           <T
-            en="Medical AI became fluent before it became checkable. A model sounds just as sure whether or not it looked at the image, and when several models work together, nobody can say which one wrote what."
-            zh="医疗 AI 先变得流畅，却还没有变得可核查。无论是否真的看了影像，模型听起来都同样笃定；而当多个模型协同工作时，没有人说得清哪一部分出自谁手。"
+            en="Medical vision-language models are trained to match radiologists’ reports and are scored against the same reports. Neither step requires the model to use the image: a report written without the scan earns most of the score, and attention maps do not show what the model relied on. The gap widens when several models work together, because nothing records which model produced which part."
+            zh="医学视觉语言模型以放射科医生的报告为训练目标，又以同样的报告来评分。这两步都不要求模型真正使用影像：一份不看影像写出的报告就能拿到大部分分数，而注意力图也无法说明模型依据了什么。当多个模型协同工作时，这一缺口更大，因为没有任何记录能说明哪一部分出自哪个模型。"
           />
         </dd>
         <dt>
@@ -41,8 +41,8 @@ const Works = () => {
         </dt>
         <dd>
           <T
-            en="Three properties, built in order. Grounding: each finding depends on the scan. Reliability: a model knows when not to answer, and adapts only when the update is shown to help. Provenance: every contribution can be traced to the agent that made it."
-            zh="按顺序建立三种性质。定位：每一项发现都以影像为依据。可靠性：模型知道何时不该作答，并且只在更新被证明有益时才进行适应。溯源：每一份贡献都能追溯到做出它的智能体。"
+            en="Treat grounding, reliability and provenance as properties that can be measured and trained, each with a test that can fail. Interventions on the input, such as swapping the patient or perturbing the image, measure whether an output depends on the evidence. Supervised evidence tokens and verifiable rewards train for it. Sequential tests with stated error rates decide when to answer, when to deploy an update and which agent to name."
+            zh="把定位、可靠性与溯源当作可以度量、可以训练的性质，并为每一种性质配上一个可能不通过的检验。对输入进行干预（例如更换患者或扰动图像），可以度量输出是否依赖于证据；受监督的证据词元与可验证的奖励用于训练这种依赖；带有明确错误率的序贯检验则决定何时作答、何时部署更新，以及指认哪个智能体。"
           />
         </dd>
         <dt>
@@ -50,21 +50,15 @@ const Works = () => {
         </dt>
         <dd>
           <T
-            en="A clinical assistant made of several models that a radiologist can check, finding by finding."
-            zh="一个由多个模型组成的临床助手，放射科医生可以逐项核查它的每一个发现。"
+            en="To make dependence on evidence a measurable property of multimodal models, reported the way accuracy is today, and to carry it from one finding in a 3D scan to systems of models that improve themselves with statistical guarantees on what they claim and on who claimed it."
+            zh="让“对证据的依赖”成为多模态模型的一项可度量性质，像今天报告准确率那样被报告；并把它从三维影像中的单项发现，推广到能够自我改进的多模型系统，对它们声称了什么、由谁声称提供统计保证。"
           />
         </dd>
       </dl>
 
       <h2 className="sec-h">
-        <T en="Four projects, one line" zh="四个项目，一条主线" />
+        <T en="Research projects" zh="研究项目" />
       </h2>
-      <p className="page-lead" style={{ marginBottom: '1.2rem' }}>
-        <T
-          en="Follow the line down: each numbered project grows out of the one before it, and each branch is a line of work with its papers."
-          zh="沿着主线向下看：每个编号项目都由前一个生长而来，每条分支是一个研究方向及其论文。"
-        />
-      </p>
 
       <ol className="tree">
         {projects.map((p, i) => (
