@@ -6,7 +6,8 @@ import { T, useLang, useTr } from '../lib/i18n'
 // Papers by topic (columns) and year (rows). Inside a topic every line of
 // work has its own lane; a lane can branch out of another. The lanes, the
 // branch curves and the dots are drawn in one SVG laid over the grid, from
-// the measured position of each label.
+// the measured position of each label. Pointing at a paper dims the rest and
+// keeps the papers it relates to lit.
 const LANE = 13 // distance between two lanes, px
 const LEFT = 6 // x of lane 0 inside a topic column, px
 const INK = '#131A1D'
@@ -118,25 +119,6 @@ const ResearchMap = () => {
 
   const near = hover ? linked[hover] || new Set() : new Set()
   const isOn = k => !hover || k === hover || near.has(k)
-  const links = []
-  if (geo && hover) {
-    const from = geo.points.find(p => p.k === hover)
-    geo.points
-      .filter(p => near.has(p.k))
-      .forEach(to => {
-        const mid = (from.x + to.x) / 2
-        links.push(
-          <path
-            key={to.k}
-            d={
-              from.t === to.t
-                ? `M ${from.x} ${from.y} C ${from.x - 26} ${from.y}, ${to.x - 26} ${to.y}, ${to.x} ${to.y}`
-                : `M ${from.x} ${from.y} C ${mid} ${from.y}, ${mid} ${to.y}, ${to.x} ${to.y}`
-            }
-          />
-        )
-      })
-  }
   const shown = hover && all.find(p => p.name === hover)
   const shownTopic = shown && topics.find(t => t.papers.includes(shown))
 
@@ -162,25 +144,37 @@ const ResearchMap = () => {
             >
               {paths}
             </g>
-            <g
-              fill="none"
-              stroke={BRIGHT}
-              strokeWidth="1.4"
-              strokeDasharray="2 4"
-              strokeLinecap="round"
-              className="rmap-links"
-            >
-              {links}
-            </g>
             {geo.points.map((p, i) => (
               <circle
                 key={i}
                 cx={p.x}
                 cy={p.y}
-                r={p.k === hover ? 4.6 : p.open ? 3.7 : 3.5}
-                fill={p.open ? '#FAFAF8' : p.k === hover ? ACCENT : INK}
-                stroke={p.open ? (p.k === hover ? ACCENT : INK) : 'none'}
-                strokeWidth="1.5"
+                r={
+                  p.k === hover
+                    ? 4.8
+                    : hover && near.has(p.k)
+                      ? 4.2
+                      : p.open
+                        ? 3.7
+                        : 3.5
+                }
+                fill={
+                  p.open
+                    ? '#FAFAF8'
+                    : p.k === hover
+                      ? ACCENT
+                      : hover && near.has(p.k)
+                        ? BRIGHT
+                        : INK
+                }
+                stroke={
+                  p.open
+                    ? hover && (p.k === hover || near.has(p.k))
+                      ? ACCENT
+                      : INK
+                    : 'none'
+                }
+                strokeWidth={p.open && hover && near.has(p.k) ? 2 : 1.5}
                 opacity={isOn(p.k) ? 1 : 0.25}
               />
             ))}
@@ -268,10 +262,9 @@ const ResearchMap = () => {
             ⎯ <T en="Papers in one line of work" zh="同一研究方向的论文" />
           </span>
           <span>
-            ┄{' '}
             <T
-              en="Related work elsewhere, shown when you point at a paper"
-              zh="其他方向的相关工作，指向论文时显示"
+              en="Point at a paper: related work stays lit"
+              zh="指向一篇论文：相关工作保持高亮"
             />
           </span>
         </figcaption>

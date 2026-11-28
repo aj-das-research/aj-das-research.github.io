@@ -1,13 +1,7 @@
 import NextLink from 'next/link'
 import Layout from '../components/layouts/article'
 import projects from '../lib/projects'
-import figures from '../components/figures'
 import { T, useTr } from '../lib/i18n'
-
-const Fig = ({ id }) => {
-  const F = figures[id]
-  return <F />
-}
 
 const statusLabel = {
   'under review': { en: 'Under review', zh: '在审' },
@@ -40,7 +34,20 @@ const Works = () => {
               <h2>{tr(p.title)}</h2>
               <p>{tr(p.question)}</p>
             </NextLink>
-            {figures[p.id] && <Fig id={p.id} />}
+            <dl className="brief">
+              <dt>
+                <T en="Motivation" zh="动机" />
+              </dt>
+              <dd>{tr(p.motivation)}</dd>
+              <dt>
+                <T en="Core idea" zh="核心思路" />
+              </dt>
+              <dd>{tr(p.idea)}</dd>
+              <dt>
+                <T en="Vision" zh="愿景" />
+              </dt>
+              <dd>{tr(p.vision)}</dd>
+            </dl>
 
             <ul className="twigs">
               {p.groups.map(g => (

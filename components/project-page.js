@@ -1,7 +1,6 @@
 import NextLink from 'next/link'
 import Layout from './layouts/article'
 import projects from '../lib/projects'
-import figures from './figures'
 import { T, useTr } from '../lib/i18n'
 
 const statusLabel = {
@@ -27,15 +26,14 @@ const Name = ({ item, tr }) => {
 }
 
 // One project page. All four share this layout so they read as steps of
-// one programme: the question, why it matters, what guides it, the work so
-// far, the people, and links to the step before and after.
+// one programme: the question, then motivation, core idea and vision, the
+// work so far, the people, and links to the step before and after.
 const ProjectPage = ({ id }) => {
   const tr = useTr()
   const i = projects.findIndex(p => p.id === id)
   const p = projects[i]
   const prev = projects[i - 1]
   const next = projects[i + 1]
-  const Figure = figures[id]
 
   return (
     <Layout title={tr(p.title)}>
@@ -52,20 +50,20 @@ const ProjectPage = ({ id }) => {
       <h1 className="page-title">{tr(p.title)}</h1>
       <p className="page-lead">{tr(p.question)}</p>
 
-      {Figure && <Figure />}
-
-      <div className="prose">
-        <p>{tr(p.intro)}</p>
-        <h2 className="sec-h">
-          <T en="Questions that guide it" zh="指引研究的问题" />
-        </h2>
-        <ol>
-          {p.questions.map(q => (
-            <li key={q.en}>{tr(q)}</li>
-          ))}
-        </ol>
-        <p>{tr(p.goal)}</p>
-      </div>
+      <dl className="brief">
+        <dt>
+          <T en="Motivation" zh="动机" />
+        </dt>
+        <dd>{tr(p.motivation)}</dd>
+        <dt>
+          <T en="Core idea" zh="核心思路" />
+        </dt>
+        <dd>{tr(p.idea)}</dd>
+        <dt>
+          <T en="Vision" zh="愿景" />
+        </dt>
+        <dd>{tr(p.vision)}</dd>
+      </dl>
 
       <h2 className="sec-h" style={{ marginTop: '1.6rem' }}>
         <T en="Work so far" zh="已有工作" />
