@@ -72,6 +72,7 @@ const css = `
 .news-item .when{flex:0 0 3.8rem;color:#646E73;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .chip{display:inline-block;padding:.06em .5em;border:1px solid #D2DADC;border-radius:5px;background:#EAF0F2;
   color:#144553;font-size:.78em;font-weight:600;line-height:1.5;letter-spacing:.01em;white-space:nowrap;}
+.chip.mark{background:#E1EDF0;border-color:#BFD5DB;color:#1D5C6E;}
 @media (max-width:700px){.about-grid{grid-template-columns:1fr;}.profile img{max-width:220px;}}
 
 .info a,.contact a,.news-item a,.pub-row a,.venue-summary a,.linked a{color:#1D5C6E;text-decoration:none;text-underline-offset:2px;}
