@@ -22,13 +22,8 @@ const Publications = () => {
     })
     return Object.entries(venues).sort((a, b) => b[1] - a[1])
   }
-  const h2 = {
-    fontFamily: "'Source Serif 4', Georgia, serif",
-    fontSize: '1.12rem',
-    fontWeight: 500,
-    color: '#131A1D',
-    margin: '1.6rem 0 .2rem'
-  }
+  // One list, newest first; within a year, conference papers come first.
+  const all = [...conference, ...journal].sort(byYear)
 
   return (
     <Layout title={tr({ en: 'Publications', zh: '论文' })}>
@@ -88,18 +83,12 @@ const Publications = () => {
         .
       </p>
 
-      <h2 style={h2}>
-        <T en="Conference papers" zh="会议论文" />
-      </h2>
-      {conference.map(p => (
-        <Publication key={p.title} p={p} />
-      ))}
-
-      <h2 style={h2}>
-        <T en="Journal papers" zh="期刊论文" />
-      </h2>
-      {journal.map(p => (
-        <Publication key={p.title} p={p} />
+      {all.map((p, i) => (
+        <Publication
+          key={p.title}
+          p={p}
+          showYear={i === 0 || year(all[i - 1]) !== year(p)}
+        />
       ))}
     </Layout>
   )

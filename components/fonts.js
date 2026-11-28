@@ -202,14 +202,23 @@ const css = `
 
 
 /* Publication list */
-.pub-row{display:grid;grid-template-columns:3.4rem 1fr;gap:0 .75rem;padding:1rem 0;border-top:1px solid #E2E7E8;}
-.pub-row:first-of-type{border-top:none;}
-.pub-row .year{font-family:'Source Serif 4',Georgia,serif;font-size:1.05rem;font-weight:500;color:#5A6468;}
+.pub-row{display:grid;grid-template-columns:3.4rem 10.8rem 1fr;gap:0 1.2rem;padding:1rem 0;border-top:1px solid #E2E7E8;align-items:start;}
+.pub-row .year{font-family:'Source Serif 4',Georgia,serif;font-size:1.05rem;font-weight:500;color:#5A6468;font-variant-numeric:tabular-nums;}
+.pub-row .thumb img,.pub-row .thumb .tile{display:block;box-sizing:border-box;width:10.8rem;height:7.2rem;background:#fff;
+  border:1px solid #E2E7E8;border-radius:5px;}
+.pub-row .thumb img{padding:.3rem;object-fit:contain;}
+.pub-row .thumb .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.4rem;text-align:center;}
+.pub-row .thumb .tile span{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.02rem;line-height:1.2;color:#0B559F;}
+.pub-row .thumb .tile small{font-size:.76rem;color:#5A6468;}
 .pub-row .title{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.02rem;color:#131A1D;line-height:1.35;}
-.pub-row .links{display:inline-flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem;margin-left:.5rem;}
-.pub-row .authors{font-size:.88rem;color:#485256;margin:.1rem 0;}
+.pub-row .links{display:inline-flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem;margin-left:.6rem;vertical-align:baseline;}
+.pub-row .links button{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#0B559F;cursor:pointer;}
+.pub-row .links button:hover{color:#1A6BB8;text-decoration:underline;}
+.pub-row .links a{font-weight:500;}
+.pub-row .authors{font-size:.88rem;color:#485256;margin:.15rem 0 0;}
 .pub-row .authors strong{color:#1B2326;font-weight:600;}
 .pub-row .venue{font-size:.83rem;font-weight:500;color:#5A6468;margin-top:.3rem;}
+@media (max-width:700px){.pub-row{grid-template-columns:3rem 1fr;}.pub-row .thumb{display:none;}}
 .venue-summary{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0 1rem;font-size:.8rem;}
 .venue-summary .label{color:#5A6468;font-weight:500;margin-right:.15rem;}
 `
