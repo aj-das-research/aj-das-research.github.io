@@ -33,7 +33,7 @@ const css = `
 .cvp{--link:#2a4b8d;--ink:#1a1a1a;--muted:#5a5a5a;
   --cm:'Computer Modern Serif','Latin Modern Roman',Georgia,'Times New Roman',serif;
   --ui:'Inter','Helvetica Neue',Arial,sans-serif;
-  --label-w:92pt;--label-gap:12pt;--tag-w:70pt;--tag-gap:10pt;}
+  --label-w:92pt;--label-gap:12pt;--tag-w:60pt;--tag-gap:12pt;}
 .cvp *{box-sizing:border-box;}
 
 /* Tools row: Full / 1 page switch and the PDF button */
@@ -86,9 +86,9 @@ const css = `
 .cv ul.ul > li::before{content:'\\25AA';position:absolute;left:0;top:-.04em;font-size:.62em;color:#333;line-height:1.9;}
 
 .pub{display:grid;grid-template-columns:var(--tag-w) 1fr;column-gap:var(--tag-gap);
-  border-radius:4px;transition:background .12s;margin:0 -8px 6pt;padding:2px 8px;}
+  border-radius:4px;transition:background .12s;margin:0 -8px 4.5pt;padding:2px 8px;}
 .pub:hover{background:#f5f7f9;}
-.pub-num{font-family:var(--ui);font-size:7pt;color:#aab2bd;font-weight:600;letter-spacing:.02em;margin-bottom:1.5pt;}
+.pub-meta{padding-top:1pt;}
 .pub-tag{display:inline-block;font-weight:700;font-size:7.5pt;line-height:1.35;padding:.05rem .3rem;
   border-radius:.28rem;white-space:nowrap;background:#eceff3;color:#33415a;letter-spacing:.01em;}
 .pub-tag.v-eacl{background:rgba(168,85,247,.16);color:#6b21a8;}
@@ -98,8 +98,8 @@ const css = `
 .pub-tag.v-icassp{background:rgba(255,138,76,.18);color:#b85200;}
 .pub-tag.v-icpr{background:rgba(168,85,247,.16);color:#6b21a8;}
 .pub-tag.v-embc{background:rgba(234,179,8,.18);color:#854d0e;}
-.pub-ar{font-size:7.5pt;color:var(--muted);line-height:1.25;margin-top:.5pt;}
-.pub-note{font-size:7.5pt;font-weight:700;color:#7a4b00;line-height:1.2;margin-top:1.5pt;}
+.pub-venue{color:#59626d;font-size:.9em;line-height:1.3;}
+.pub-note{font-weight:700;color:#7a4b00;white-space:nowrap;}
 .pub-order{color:var(--muted);font-size:.92em;}
 .pub-title{color:var(--link);hyphens:manual;}
 .pub-links{margin-top:2.5pt;font-family:var(--ui);font-size:7.5pt;display:flex;flex-wrap:wrap;gap:.3rem;}
@@ -137,8 +137,7 @@ const css = `
   .sec-label{position:static;width:auto;font-size:1.05rem;border-bottom:.5px solid #e2e2e2;padding-bottom:.12rem;margin-bottom:.3rem;}
   .pub{grid-template-columns:1fr;}
   .pub-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;margin-bottom:.1rem;}
-  .pub-ar{margin-top:0;}
-}
+  }
 @media print{
   html,body,main{background:#fff !important;}
   main article{opacity:1 !important;transform:none !important;}
@@ -180,19 +179,14 @@ const Authors = ({ authors }) =>
 
 const venueClass = tag => 'v-' + tag.toLowerCase().replace(/[^a-z].*$/, '')
 
-const Pubs = ({ items, numbered, links: showLinks, L }) =>
-  items.map((p, i) => {
+const Pubs = ({ items, links: showLinks, L }) =>
+  items.map(p => {
     const links = p.links || {}
     const main = links.paper || links.arXiv || links.code
     return (
       <div className="pub" key={p.title}>
         <div className="pub-meta">
-          {numbered && <div className="pub-num">{items.length - i}</div>}
           <div className={`pub-tag ${venueClass(p.tag)}`}>[{p.tag}]</div>
-          {p.note && <div className="pub-ar">{L(p.note)}</div>}
-          {p.authors.includes(site.name + '*') && (
-            <div className="pub-note">{L('Co-first author')}</div>
-          )}
         </div>
         <div>
           {main ? (
@@ -203,8 +197,23 @@ const Pubs = ({ items, numbered, links: showLinks, L }) =>
             <span className="pub-title">{p.title}</span>
           )}
           <div>
-            <Authors authors={p.authors} />. {p.venue}.
-            {p.order && <span className="pub-order"> {L(p.order)}.</span>}
+            <Authors authors={p.authors} />
+          </div>
+          <div className="pub-venue">
+            {p.venue}
+            {p.note && (
+              <>
+                {'\u00A0· '}
+                {L(p.note)}
+              </>
+            )}
+            {p.authors.includes(site.name + '*') && (
+              <>
+                {'\u00A0· '}
+                <span className="pub-note">{L('Co-first author')}</span>
+              </>
+            )}
+            {p.order && <span className="pub-order"> · {L(p.order)}</span>}
           </div>
           {showLinks && p.links && (
             <div className="pub-links">
@@ -404,12 +413,7 @@ const CV = () => {
               {L('* denotes equal contribution.')}
               {!full && ` ${L(cv.counts)}`}
             </div>
-            <Pubs
-              items={keep(cv.conference)}
-              numbered={full}
-              links={full}
-              L={L}
-            />
+            <Pubs items={keep(cv.conference)} links={full} L={L} />
           </Sec>
 
           {full && (
@@ -418,7 +422,7 @@ const CV = () => {
               icon={<IoNewspaperOutline size={12} />}
               label={L('Journal Publications')}
             >
-              <Pubs items={cv.journal} numbered links L={L} />
+              <Pubs items={cv.journal} links L={L} />
             </Sec>
           )}
 
