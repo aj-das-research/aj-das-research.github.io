@@ -236,7 +236,6 @@ const ResearchMap = () => {
                 {tr(t.name)}
                 <span>{t.papers.length}</span>
               </h3>
-              <p>{tr(t.desc)}</p>
             </div>
           ))}
 
