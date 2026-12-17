@@ -137,8 +137,9 @@ const Home = () => {
                   medical vision-language models and multi-agent systems.
                 </p>
                 <p>
-                  My recent papers at <strong>EMNLP</strong>,{' '}
-                  <strong>ECCV</strong> and <strong>MICCAI</strong>{' '}
+                  My recent papers at <strong>ICLR</strong>,{' '}
+                  <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
+                  <strong>MICCAI</strong>{' '}
                   <In href="/works/grounding-reasoning/">
                     reduce hallucination in models that read medical scans and
                     write reports
@@ -179,7 +180,8 @@ const Home = () => {
                   <strong>定位、可靠性与溯源</strong>。
                 </p>
                 <p>
-                  我近期发表于 <strong>EMNLP</strong>、<strong>ECCV</strong> 和{' '}
+                  我近期发表于 <strong>ICLR</strong>、<strong>EMNLP</strong>、
+                  <strong>ECCV</strong> 和{' '}
                   <strong>MICCAI</strong> 的论文，致力于
                   <In href="/works/grounding-reasoning/">
                     减少阅读医学影像并撰写报告的模型所产生的幻觉
