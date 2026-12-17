@@ -181,8 +181,8 @@ const Home = () => {
                 </p>
                 <p>
                   我近期发表于 <strong>ICLR</strong>、<strong>EMNLP</strong>、
-                  <strong>ECCV</strong> 和{' '}
-                  <strong>MICCAI</strong> 的论文，致力于
+                  <strong>ECCV</strong> 和 <strong>MICCAI</strong>{' '}
+                  的论文，致力于
                   <In href="/works/grounding-reasoning/">
                     减少阅读医学影像并撰写报告的模型所产生的幻觉
                   </In>
