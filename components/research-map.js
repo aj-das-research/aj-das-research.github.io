@@ -16,7 +16,7 @@ const LINE = '#B4BEC2'
 const ACCENT = '#0B559F'
 const BRIGHT = '#1A6BB8'
 
-// Text for the card: the paper's own note, or its entry on the project pages.
+// Text for the card: the paper's entry on the project pages.
 const workText = {}
 projects.forEach(pr =>
   pr.work.forEach(x => {
@@ -24,6 +24,27 @@ projects.forEach(pr =>
   })
 )
 const noteOf = p => p.note || workText[p.ref || p.name]
+// The map and the Projects page must tell the same story: topic i is project
+// i, lane j is its group j, and every paper has an entry in that group.
+topics.forEach((t, i) => {
+  const pr = projects[i]
+  const fail = why => {
+    throw new Error(`research map and projects differ: ${why}`)
+  }
+  if (!pr || pr.title.en !== t.name.en) fail(`topic "${t.name.en}"`)
+  t.lines.forEach((l, j) => {
+    if (!pr.groups[j] || pr.groups[j].en !== l.en) fail(`lane "${l.en}"`)
+  })
+  t.papers.forEach(p => {
+    const w = pr.work.find(
+      x =>
+        (typeof x.name === 'string' ? x.name : x.name.en) === (p.ref || p.name)
+    )
+    if (!w) fail(`"${p.name}" is not in project "${pr.title.en}"`)
+    else if (w.group !== pr.groups[p.lane].key)
+      fail(`"${p.name}" is in another group`)
+  })
+})
 // "Title (Venue)" -> ["Title", "Venue"]
 const splitTitle = p => {
   const m = (p.title || p.name).match(/^(.*) \(([^()]*)\)$/)

@@ -1,5 +1,6 @@
-import ProjectPage from '../../components/project-page'
+import Moved from '../../components/moved'
 
-const Page = () => <ProjectPage id="models-that-check" />
+// Merged into another project; this path is kept so old links work.
+const Page = () => <Moved to="/works/multi-agent-systems/" />
 
 export default Page

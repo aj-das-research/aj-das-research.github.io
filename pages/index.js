@@ -168,13 +168,13 @@ const Home = () => {
                     write reports
                   </In>
                   . I am now extending this work to{' '}
-                  <In href="/works/3d-medical-imaging/">3D CT and MR</In>, and
+                  <In href="/works/grounding-reasoning/">3D CT and MR</In>, and
                   to systems in which{' '}
-                  <In href="/works/models-that-check/">
+                  <In href="/works/multi-agent-systems/">
                     several models check one another
                   </In>{' '}
                   and{' '}
-                  <In href="/works/watermarking/">
+                  <In href="/works/multi-agent-systems/">
                     each contribution can be attributed to the model that made
                     it
                   </In>
@@ -211,11 +211,11 @@ const Home = () => {
                     减少阅读医学影像并撰写报告的模型所产生的幻觉
                   </In>
                   。目前我正将这些工作扩展到
-                  <In href="/works/3d-medical-imaging/">三维 CT 与 MR</In>
+                  <In href="/works/grounding-reasoning/">三维 CT 与 MR</In>
                   ，以及这样的系统：其中
-                  <In href="/works/models-that-check/">多个模型相互核查</In>
+                  <In href="/works/multi-agent-systems/">多个模型相互核查</In>
                   ，并且
-                  <In href="/works/watermarking/">
+                  <In href="/works/multi-agent-systems/">
                     每一份贡献都能归因于做出它的模型
                   </In>
                   。
