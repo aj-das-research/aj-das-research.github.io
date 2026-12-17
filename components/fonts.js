@@ -67,7 +67,10 @@ const css = `
 .sec-h{display:flex;align-items:baseline;gap:.5rem;font-family:'Source Serif 4',Georgia,serif;font-weight:500;
   color:#131A1D;font-size:1.2rem;padding-bottom:.5rem;margin:0 0 .6rem;border-bottom:1px solid #E2E7E8;}
 .sec-h small{font-family:'Inter',sans-serif;font-size:.86rem;color:#5A6468;font-weight:400;}
-.news-list{margin-top:.5rem;padding-left:1rem;border-left:1px solid #D2DADC;}
+.news-list{position:relative;margin-top:.5rem;padding-left:1rem;padding-right:.5rem;border-left:1px solid #D2DADC;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C3CCD0 transparent;}
+.news-list:focus-visible{outline:2px solid #1A6BB8;outline-offset:3px;}
+.news-item:last-child{margin-bottom:0;}
+.news-more{margin:.45rem 0 0 1rem;font-size:.76rem;color:#7A858A;}
 .news-item{display:flex;gap:.85rem;align-items:baseline;margin:0 0 .6rem;font-size:.9rem;line-height:1.55;}
 .news-item .when{flex:0 0 3.8rem;color:#646E73;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .chip{display:inline-block;padding:.06em .5em;border:1px solid #D2DADC;border-radius:5px;background:#EAF4FC;

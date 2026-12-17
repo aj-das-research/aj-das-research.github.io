@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import { useEffect, useRef } from 'react'
 import {
   IoSchool,
   IoLogoGithub,
@@ -11,7 +12,10 @@ import ResearchMap, { mapSummary } from '../components/research-map'
 import site from '../lib/site'
 import news from '../lib/news'
 import profileImage from '../public/images/profile.jpg'
-import { T, useTr } from '../lib/i18n'
+import { T, useLang, useTr } from '../lib/i18n'
+
+// How many news items are visible before the list scrolls.
+const NEWS_SHOWN = 4
 
 const razzak = 'https://scholar.google.com/citations?user=GlXI4N8AAAAJ&hl=en'
 const lukas = 'https://nilslukas.github.io/'
@@ -52,6 +56,24 @@ const career = [
 
 const Home = () => {
   const tr = useTr()
+  const { lang } = useLang()
+  const newsList = useRef(null)
+  // The news list shows the newest NEWS_SHOWN items and scrolls for the rest;
+  // its height is measured because items wrap to different numbers of lines.
+  useEffect(() => {
+    const fit = () => {
+      const el = newsList.current
+      if (!el) return
+      const next = el.children[NEWS_SHOWN]
+      el.style.maxHeight = next
+        ? `${next.offsetTop - el.children[0].offsetTop - 4}px`
+        : ''
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [lang])
   const map = mapSummary()
   const pills = [
     { href: site.links.scholar, icon: <IoSchool />, label: 'Scholar' },
@@ -230,7 +252,13 @@ const Home = () => {
           <h2 className="sec-h">
             <T en="Latest News" zh="最新动态" />
           </h2>
-          <div className="news-list">
+          <div
+            className="news-list"
+            ref={newsList}
+            tabIndex={0}
+            role="region"
+            aria-label={tr({ en: 'Latest news', zh: '最新动态' })}
+          >
             {news.map(n => (
               <div className="news-item" key={n.id}>
                 <span className="when">{n.when}</span>
@@ -238,6 +266,11 @@ const Home = () => {
               </div>
             ))}
           </div>
+          {news.length > NEWS_SHOWN && (
+            <p className="news-more">
+              <T en="↓ Scroll for earlier news" zh="↓ 向下滚动查看更早的动态" />
+            </p>
+          )}
         </div>
       </section>
 
