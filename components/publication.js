@@ -16,6 +16,7 @@ const fullVenue = {
   EMNLP:
     'Proceedings of the Conference on Empirical Methods in Natural Language Processing',
   ECCV: 'European Conference on Computer Vision',
+  ICLR: 'International Conference on Learning Representations',
   EACL: 'Findings of the European Chapter of the Association for Computational Linguistics',
   MICCAI: 'Medical Image Computing and Computer Assisted Intervention',
   ICPR: 'International Conference on Pattern Recognition',
