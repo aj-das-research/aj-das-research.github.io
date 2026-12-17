@@ -21,8 +21,8 @@ const Works = () => {
       </h1>
       <p className="page-lead">
         <T
-          en="I work on grounding, reliability and provenance in medical vision-language models and multi-agent systems."
-          zh="我研究医学视觉语言模型与多智能体系统中的定位、可靠性与溯源。"
+          en="I work on grounding, reliability and provenance in medical vision-language models and multi-agent systems, and on world models."
+          zh="我研究医学视觉语言模型与多智能体系统中的定位、可靠性与溯源，以及世界模型。"
         />
       </p>
 

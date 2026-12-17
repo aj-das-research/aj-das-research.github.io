@@ -134,7 +134,8 @@ const Home = () => {
                   Dhabi, advised by <A href={razzak}>Prof. Imran Razzak</A> and{' '}
                   <A href={lukas}>Prof. Nils Lukas</A>. I work on{' '}
                   <strong>grounding, reliability and provenance</strong> in
-                  medical vision-language models and multi-agent systems.
+                  medical vision-language models and multi-agent systems, and on{' '}
+                  <strong>world models</strong>.
                 </p>
                 <p>
                   My recent papers at <strong>ICLR</strong>,{' '}
@@ -177,7 +178,8 @@ const Home = () => {
                   <A href={razzak}>Imran Razzak 教授</A>和{' '}
                   <A href={lukas}>Nils Lukas 教授</A>
                   。我研究医学视觉语言模型与多智能体系统中的
-                  <strong>定位、可靠性与溯源</strong>。
+                  <strong>定位、可靠性与溯源</strong>，以及
+                  <strong>世界模型</strong>。
                 </p>
                 <p>
                   我近期发表于 <strong>ICLR</strong>、<strong>EMNLP</strong>、
