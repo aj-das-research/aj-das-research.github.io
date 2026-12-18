@@ -56,7 +56,7 @@ const css = `
 .cv-btn:active{transform:translateY(1px);}
 
 /* The sheet */
-.cv{font-family:var(--cm);font-size:9.4pt;line-height:1.27;color:var(--ink);
+.cv{font-family:var(--cm);font-size:9.3pt;line-height:1.26;color:var(--ink);
   width:210mm;max-width:100%;margin:0 auto 40px;padding:14mm 15mm;background:#fff;
   box-shadow:0 4px 24px rgba(20,30,45,.13);border-radius:2px;text-align:left;}
 .cv a{color:var(--link);text-decoration:none;}
@@ -90,9 +90,9 @@ const css = `
 .cv ul.ul.two{columns:2;column-gap:1.4rem;}
 
 /* Research map: threads across, venue years down */
-.cvmap{display:grid;grid-template-columns:auto 1.5fr 1.2fr .95fr .7fr;column-gap:10pt;margin:4pt 0 1pt;
+.cvmap{display:grid;column-gap:10pt;margin:4pt 0 1pt;
   font-size:.9em;line-height:1.28;}
-.cvmap .th{font-weight:700;border-bottom:.9pt solid var(--link);padding-bottom:1.5pt;}
+.cvmap .th{font-weight:700;white-space:nowrap;border-bottom:.9pt solid var(--link);padding-bottom:1.5pt;}
 .cvmap .th span{font-weight:400;color:var(--muted);margin-left:.3rem;font-size:.9em;}
 .cvmap .yr{color:var(--muted);font-variant-numeric:tabular-nums;padding:1.8pt 0;border-bottom:.5pt solid #e3e7ec;}
 .cvmap .cell{padding:1.8pt 0;border-bottom:.5pt solid #e3e7ec;}
@@ -125,7 +125,9 @@ const css = `
 .pub-links a:hover{background:var(--link);color:#fff;border-color:var(--link);text-decoration:none;}
 
 /* One-page view: the same sheet, cut to fit a single A4 page */
-.cv.cv-one{height:297mm;overflow:hidden;padding:10mm 14mm;font-size:9.15pt;line-height:1.26;}
+.cv.cv-one{height:297mm;overflow:hidden;padding:9mm 14mm;font-size:8.9pt;line-height:1.24;}
+.cv.cv-one .sec{margin-bottom:5pt;}
+.cv.cv-one .cv-head{margin-bottom:6pt;}
 @media screen and (max-width:900px){.cv.cv-one{height:auto;overflow:visible;}}
 /* (legacy image view) */
 .cv-short{width:210mm;max-width:100%;margin:0 auto;}
@@ -163,7 +165,7 @@ const css = `
   main{min-height:0 !important;padding:0 !important;}
   main > .chakra-container{padding:0 !important;margin:0 !important;max-width:none !important;width:100% !important;}
   .cv{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
-  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:10mm 14mm;}
+  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:9mm 14mm;}
   .pub{margin:0 0 2.6pt;padding:0;}
   .pub,.line{break-inside:avoid;}
   .sec-label{break-after:avoid;}
@@ -196,7 +198,12 @@ const mapYears = [
 
 const CvMap = ({ lang, L }) => (
   <>
-    <div className="cvmap" style={{ '--cols': topics.length }}>
+    <div
+      className="cvmap"
+      style={{
+        gridTemplateColumns: `auto ${topics.map(t => `minmax(0,${t.w || 1}fr)`).join(' ')}`
+      }}
+    >
       <div className="th" />
       {topics.map(t => (
         <div className="th" key={t.name.en}>
@@ -303,6 +310,23 @@ const Pubs = ({ items, links: showLinks, L }) =>
     )
   })
 
+// Turn the names listed in `links` into links inside a line of text.
+const withLinks = (text, links) => {
+  if (!links) return text
+  const names = Object.keys(links).filter(n => text.includes(n))
+  if (!names.length) return text
+  const parts = text.split(new RegExp(`(${names.join('|')})`))
+  return parts.map((part, i) =>
+    links[part] ? (
+      <Ext key={i} href={links[part]}>
+        {part}
+      </Ext>
+    ) : (
+      part
+    )
+  )
+}
+
 const Entries = ({ items, first, inline, two, L }) =>
   items.map(e => {
     const notes = e.notes && (first ? e.notes.slice(0, 2) : e.notes)
@@ -317,7 +341,14 @@ const Entries = ({ items, first, inline, two, L }) =>
         </div>
         {notes &&
           (inline ? (
-            <div className="inline">{notes.map(n => L(n)).join(' · ')}</div>
+            <div className="inline">
+              {notes.map((n, i) => (
+                <span key={n}>
+                  {i > 0 && ' · '}
+                  {withLinks(L(n), e.links)}
+                </span>
+              ))}
+            </div>
           ) : (
             <ul className={two && notes.length > 1 ? 'ul two' : 'ul'}>
               {notes.map(n => (

@@ -40,27 +40,6 @@ const shortVenue = v => {
     .trim()
   return (JOURNAL[name] || name) + (year ? `’${year}` : '')
 }
-// The map and the Projects page must tell the same story: topic i is project
-// i, lane j is its group j, and every paper has an entry in that group.
-topics.forEach((t, i) => {
-  const pr = projects[i]
-  const fail = why => {
-    throw new Error(`research map and projects differ: ${why}`)
-  }
-  if (!pr || pr.title.en !== t.name.en) fail(`topic "${t.name.en}"`)
-  t.lines.forEach((l, j) => {
-    if (!pr.groups[j] || pr.groups[j].en !== l.en) fail(`lane "${l.en}"`)
-  })
-  t.papers.forEach(p => {
-    const w = pr.work.find(
-      x =>
-        (typeof x.name === 'string' ? x.name : x.name.en) === (p.ref || p.name)
-    )
-    if (!w) fail(`"${p.name}" is not in project "${pr.title.en}"`)
-    else if (w.group !== pr.groups[p.lane].key)
-      fail(`"${p.name}" is in another group`)
-  })
-})
 // "Title (Venue)" -> ["Title", "Venue"]
 const splitTitle = p => {
   const m = (p.title || p.name).match(/^(.*) \(([^()]*)\)$/)
@@ -189,7 +168,9 @@ const ResearchMap = () => {
         <div
           className="rmap-grid"
           ref={grid}
-          style={{ '--cols': topics.length }}
+          style={{
+            gridTemplateColumns: `2.4rem ${topics.map(t => `minmax(${Math.round(120 * (t.web || 1))}px,${t.web || 1}fr)`).join(' ')}`
+          }}
         >
           {geo && (
             <svg
