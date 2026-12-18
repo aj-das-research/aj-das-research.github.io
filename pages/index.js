@@ -154,23 +154,23 @@ const Home = () => {
                   <strong>world models</strong>.
                 </p>
                 <p>
-                  My recent papers at <strong>ICLR</strong>,{' '}
+                  I want medical AI whose every claim can be checked against the
+                  evidence. My recent papers at <strong>ICLR</strong>,{' '}
                   <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
-                  <strong>MICCAI</strong> reduce hallucination in models that
-                  read medical scans and write reports. I am now extending this
-                  work to 3D CT and MR, and to systems in which several models
-                  check one another and each contribution can be attributed to
-                  the model that made it.
+                  <strong>MICCAI</strong> ground what a model writes in the scan
+                  it read, and keep it reliable when hospitals, scanners and
+                  labels change. I am now taking the same standard to
+                  multi-agent systems, where models check one another and each
+                  contribution is traced to its author, and to world models that
+                  predict what happens next.
                 </p>
                 <p>
                   I collaborate with{' '}
-                  <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> at Harvard
-                  Medical School and <A href={zhou}>Prof. Zongwei Zhou</A> at
-                  Johns Hopkins University. I also co-founded{' '}
-                  <In href="/startup/">MedOS Limited</In>, a startup building AI
-                  for clinical workflows. Before the PhD I spent three years
-                  building clinical AI systems, most recently as an AI
-                  Researcher at GE HealthCare.
+                  <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> (Harvard
+                  Medical School) and <A href={zhou}>Prof. Zongwei Zhou</A>{' '}
+                  (Johns Hopkins University), and co-founded{' '}
+                  <In href="/startup/">MedOS Limited</In>, which builds AI for
+                  clinical workflows.
                 </p>
               </>
             }
@@ -186,21 +186,16 @@ const Home = () => {
                   <strong>世界模型</strong>。
                 </p>
                 <p>
-                  我近期发表于 <strong>ICLR</strong>、<strong>EMNLP</strong>、
+                  我希望医疗 AI 的每一条论断都能对照证据核查。我近期发表于{' '}
+                  <strong>ICLR</strong>、<strong>EMNLP</strong>、
                   <strong>ECCV</strong> 和 <strong>MICCAI</strong>{' '}
-                  的论文，致力于 减少阅读医学影像并撰写报告的模型所产生的幻觉
-                  。目前我正将这些工作扩展到 三维 CT 与 MR
-                  ，以及这样的系统：其中 多个模型相互核查 ，并且
-                  每一份贡献都能归因于做出它的模型 。
+                  的论文，让模型写下的内容以它所读的影像为依据，并在医院、设备和标注发生变化时保持可靠。目前我正把同样的标准带到多智能体系统（模型相互核查，每一份贡献都可追溯到作者），以及预测接下来会发生什么的世界模型。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  开展合作研究。我还联合创立了{' '}
-                  <In href="/startup/">MedOS Limited</In>
-                  ，一家为临床工作流程构建 AI
-                  的初创公司。攻读博士之前，我有三年构建临床 AI
-                  系统的经验，最近一份工作是 GE 医疗的 AI 研究员。
+                  合作，并联合创立了 <In href="/startup/">MedOS Limited</In>
+                  ，为临床工作流程构建 AI。
                 </p>
               </>
             }
