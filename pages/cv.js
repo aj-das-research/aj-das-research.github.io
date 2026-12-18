@@ -14,6 +14,7 @@ import {
 import Layout from '../components/layouts/article'
 import cv from '../lib/cv'
 import topics from '../lib/research-map'
+import { heads } from '../components/research-map'
 import projects from '../lib/projects'
 import zh from '../lib/cv-zh'
 import site from '../lib/site'
@@ -205,10 +206,14 @@ const CvMap = ({ lang, L }) => (
       }}
     >
       <div className="th" />
-      {topics.map(t => (
-        <div className="th" key={t.name.en}>
-          {t.name[lang] || t.name.en}
-          <span>{t.papers.length}</span>
+      {heads.map(h => (
+        <div
+          className="th"
+          key={h.name.en}
+          style={{ gridColumn: `span ${h.span}` }}
+        >
+          {h.name[lang] || h.name.en}
+          <span>{h.count}</span>
         </div>
       ))}
       {mapYears.map((y, yi) => {

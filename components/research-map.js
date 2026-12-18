@@ -56,6 +56,17 @@ topics.forEach(t =>
   )
 )
 
+// Column headings: columns that share a `group` share one heading.
+export const heads = []
+topics.forEach(t => {
+  const name = t.group || t.name
+  const last = heads[heads.length - 1]
+  if (last && last.name.en === name.en) {
+    last.span += 1
+    last.count += t.papers.length
+  } else heads.push({ name, span: 1, count: t.papers.length })
+})
+
 const lanesOf = t => Math.max(...t.papers.map(p => p.lane)) + 1
 const padOf = t => LEFT + (lanesOf(t) - 1) * LANE + 15
 
@@ -246,11 +257,15 @@ const ResearchMap = () => {
           )}
 
           <div />
-          {topics.map(t => (
-            <div className="rmap-topic" key={t.name.en}>
+          {heads.map(h => (
+            <div
+              className="rmap-topic"
+              key={h.name.en}
+              style={{ gridColumn: `span ${h.span}` }}
+            >
               <h3>
-                {tr(t.name)}
-                <span>{t.papers.length}</span>
+                {tr(h.name)}
+                <span>{h.count}</span>
               </h3>
             </div>
           ))}
@@ -337,7 +352,7 @@ export const mapSummary = () => {
   return {
     papers: all.filter(p => !p.open).length,
     open: all.filter(p => p.open).length,
-    topics: topics.length,
+    topics: heads.length,
     from: Math.min(...ys),
     to: Math.max(...ys)
   }
