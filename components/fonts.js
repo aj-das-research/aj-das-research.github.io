@@ -169,15 +169,14 @@ const css = `
 .rmap-lines path,.rmap-lines circle{transition:opacity .15s ease;}
 .rmap-foot{margin-top:.8rem;}
 .rmap-legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.78rem;color:#485256;}
-.rmap-card{position:absolute;bottom:4px;z-index:5;overflow:hidden;padding:.5rem .6rem;border:1px solid #B5DCF8;border-radius:7px;
+.rmap-card{position:absolute;bottom:4px;z-index:5;padding:.5rem .6rem;border:1px solid #B5DCF8;border-radius:7px;
   background:#FDFDFC;box-shadow:0 6px 18px rgba(19,26,29,.10);font-size:.72rem;line-height:1.38;pointer-events:none;
   animation:rmapcard .14s ease-out;}
 @keyframes rmapcard{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
-.rmap-card .ttl{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:.8rem;line-height:1.25;color:#131A1D;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.rmap-card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.25rem 0;color:#5A6468;font-size:.68rem;}
-.rmap-card .meta .chip{font-size:.66rem;}
-.rmap-card p{margin:0;color:#485256;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.rmap-card .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-family:'Source Serif 4',Georgia,serif;
+  font-weight:600;font-size:.8rem;line-height:1.25;color:#131A1D;}
+.rmap-card .ttl .chip{font-family:'Inter',sans-serif;font-size:.62rem;}
+.rmap-card p{margin:.22rem 0 0;color:#485256;font-size:.72rem;line-height:1.4;}
 
 
 /* Publication list */

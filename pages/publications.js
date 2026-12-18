@@ -27,6 +27,9 @@ const Publications = () => {
   }
   // One list, newest first; within a year, conference papers come first.
   const venueOf = p => p.venue.replace(/\s*\d{4}.*/, '')
+  // Journals appear in the filter under their usual short name; a journal
+  // without one is left out of the filter and is found under All.
+  const JOURNAL = { 'Medical Image Analysis': 'MedIA' }
   const all = [...conference, ...journal].sort(byYear)
   const shown = venue ? all.filter(p => venueOf(p) === venue) : all
 
@@ -66,7 +69,10 @@ const Publications = () => {
         >
           <T en="All" zh="全部" /> ×{all.length}
         </button>
-        {[...count(conference), ...count(journal)].map(([v, n]) => (
+        {[
+          ...count(conference),
+          ...count(journal).filter(([v]) => JOURNAL[v])
+        ].map(([v, n]) => (
           <button
             type="button"
             className={venue === v ? 'chip on' : 'chip'}
@@ -74,7 +80,7 @@ const Publications = () => {
             key={v}
             onClick={() => setVenue(venue === v ? null : v)}
           >
-            {v} ×{n}
+            {JOURNAL[v] || v} ×{n}
           </button>
         ))}
       </div>

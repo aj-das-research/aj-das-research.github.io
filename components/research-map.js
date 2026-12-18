@@ -23,7 +23,23 @@ projects.forEach(pr =>
     workText[typeof x.name === 'string' ? x.name : x.name.en] = x.text
   })
 )
-const noteOf = p => p.note || workText[p.ref || p.name]
+const noteOf = p => p.brief || p.note || workText[p.ref || p.name]
+// "ICLR 2027" -> "ICLR’27", "Medical Image Analysis, 2026" -> "MedIA’26"
+const JOURNAL = {
+  'Medical Image Analysis': 'MedIA',
+  'Frontiers in Medicine': 'Front. Med.',
+  'Computer Methods and Programs in Biomedicine': 'CMPB',
+  'Gastrointestinal Endoscopy': 'GIE'
+}
+const shortVenue = v => {
+  if (!v) return null
+  const year = (v.match(/\d{2}(\d{2})/) || [])[1]
+  const name = v
+    .replace(/^Findings of /, '')
+    .replace(/,?\s*\d{4}.*$/, '')
+    .trim()
+  return (JOURNAL[name] || name) + (year ? `’${year}` : '')
+}
 // The map and the Projects page must tell the same story: topic i is project
 // i, lane j is its group j, and every paper has an entry in that group.
 topics.forEach((t, i) => {
@@ -233,18 +249,16 @@ const ResearchMap = () => {
               role="status"
               style={{
                 left: geo.cols[spot.ti].left,
-                width: geo.cols[spot.ti].width - 10,
-                maxHeight: Math.max(spot.free, 96)
+                width: Math.max(geo.cols[spot.ti].width - 10, 190)
               }}
             >
-              <div className="ttl">{splitTitle(shown)[0]}</div>
-              <div className="meta">
+              <div className="ttl">
                 <span className="chip">
                   {shown.open
                     ? tr({ en: 'Under review', zh: '在审' })
-                    : splitTitle(shown)[1]}
+                    : shortVenue(splitTitle(shown)[1])}
                 </span>
-                <span>{tr(shownTopic.lines[shown.lane])}</span>
+                {shown.name}
               </div>
               {noteOf(shown) && <p>{tr(noteOf(shown))}</p>}
             </div>

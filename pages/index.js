@@ -45,13 +45,7 @@ const career = [
     { en: 'Co-founder and CTO', zh: '联合创始人兼 CTO' },
     'MedOS Limited'
   ],
-  ['2025', { en: 'AI Researcher', zh: 'AI 研究员' }, 'GE HealthCare'],
-  [
-    '2023–24',
-    { en: 'Research Fellow', zh: '研究员' },
-    'Northwestern University'
-  ],
-  ['2023', { en: 'B.Tech.', zh: '工学学士' }, 'MAKAUT, India']
+  ['2025', { en: 'AI Researcher', zh: 'AI 研究员' }, 'GE HealthCare']
 ]
 
 const Home = () => {
