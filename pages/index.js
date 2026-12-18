@@ -15,7 +15,7 @@ import profileImage from '../public/images/profile.jpg'
 import { T, useLang, useTr } from '../lib/i18n'
 
 // How many news items are visible before the list scrolls.
-const NEWS_SHOWN = 4
+const NEWS_SHOWN = 3
 
 const razzak = 'https://scholar.google.com/citations?user=GlXI4N8AAAAJ&hl=en'
 const lukas = 'https://nilslukas.github.io/'
