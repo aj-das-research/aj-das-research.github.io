@@ -1,6 +1,6 @@
 import Moved from '../../components/moved'
 
-// Merged into another project; this path is kept so old links work.
-const Page = () => <Moved to="/works/multi-agent-systems/" />
+// The Projects pages were removed; this path is kept so old links work.
+const Page = () => <Moved to="/publications/" />
 
 export default Page

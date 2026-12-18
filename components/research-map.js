@@ -325,9 +325,11 @@ const ResearchMap = () => {
               zh="一篇论文，按主题与年份排列"
             />
           </span>
-          <span>
-            ○ <T en="Under review" zh="在审" />
-          </span>
+          {topics.some(t => t.papers.some(p => p.open)) && (
+            <span>
+              ○ <T en="Under review" zh="在审" />
+            </span>
+          )}
         </figcaption>
       </div>
     </figure>

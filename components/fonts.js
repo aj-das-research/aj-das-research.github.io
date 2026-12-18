@@ -117,36 +117,6 @@ const css = `
 .step-nav a{color:#0B559F;text-decoration:none;max-width:48%;}
 .step-nav a:hover{text-decoration:underline;}
 .step-nav small{display:block;color:#5A6468;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;}
-/* Projects index: four cards, one per thread of the research map. */
-.proj-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
-.proj-grid > li{border:1px solid #D2DADC;border-radius:10px;background:rgba(250,250,248,.92);padding:0 1rem .95rem;min-width:0;}
-.proj-grid a.head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.6rem;
-  margin:0 -1rem .15rem;padding:.85rem 1rem .7rem;border-radius:10px 10px 0 0;text-decoration:none;}
-.proj-grid a.head:hover{background:#F1F5F7;}
-.proj-grid a.head:hover h2{color:#0B559F;}
-.proj-grid .num{width:24px;height:24px;border-radius:50%;background:#0B559F;color:#FAFAF8;font-size:.78rem;font-weight:600;
-  display:flex;align-items:center;justify-content:center;}
-.proj-grid h2{font-family:'Source Serif 4',Georgia,serif;font-size:1.12rem;font-weight:600;color:#131A1D;margin:0;}
-.proj-grid .go{font-size:.8rem;color:#5A6468;white-space:nowrap;}
-.proj-grid a.head p{grid-column:1 / -1;margin:.4rem 0 0;font-size:.88rem;line-height:1.45;color:#485256;}
-.proj-grid .line{border-top:1px solid #E2E7E8;padding-top:.55rem;margin-top:.6rem;}
-.proj-grid .line h3{font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6468;margin:0 0 .3rem;}
-.proj-grid .line ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.22rem 1rem;}
-.proj-grid .line li{position:relative;padding-left:.95rem;font-size:.88rem;line-height:1.45;color:#131A1D;white-space:nowrap;}
-.proj-grid .line li::before,.proj-key .k{content:'';width:7px;height:7px;border-radius:50%;border:1.5px solid #131A1D;background:#FAFAF8;}
-.proj-grid .line li::before{position:absolute;left:0;top:.42em;}
-.proj-grid .line li.done::before,.proj-key .k.done{background:#131A1D;}
-.proj-grid .line li small{font-size:.74rem;color:#5A6468;margin-left:.35rem;}
-.proj-key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;font-size:.78rem;color:#485256;margin:.9rem 0 0;}
-.proj-key .k{display:inline-block;margin-left:.5rem;}
-.proj-key .k:first-child{margin-left:0;}
-.proj-key .sep{color:#B4BEC2;margin:0 .15rem;}
-.proj-key a{color:#0B559F;text-decoration:none;}
-.proj-key a:hover{text-decoration:underline;}
-@media (max-width:700px){.proj-grid{grid-template-columns:1fr;}.proj-grid .line li{white-space:normal;}}
-.work-group{margin-top:1rem;}
-.work-group h3{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6468;margin:0 0 .15rem;
-  padding-bottom:.3rem;border-bottom:1px solid #D2DADC;}
 /* Project brief: motivation, core idea, vision */
 .brief{display:grid;grid-template-columns:6.2rem 1fr;gap:.45rem .9rem;margin:.2rem 0 1.4rem;font-size:.94rem;line-height:1.55;}
 .brief dt{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6468;padding-top:.28rem;}

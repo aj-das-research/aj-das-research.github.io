@@ -162,23 +162,11 @@ const Home = () => {
                 <p>
                   My recent papers at <strong>ICLR</strong>,{' '}
                   <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
-                  <strong>MICCAI</strong>{' '}
-                  <In href="/works/grounding-reasoning/">
-                    reduce hallucination in models that read medical scans and
-                    write reports
-                  </In>
-                  . I am now extending this work to{' '}
-                  <In href="/works/grounding-reasoning/">3D CT and MR</In>, and
-                  to systems in which{' '}
-                  <In href="/works/multi-agent-systems/">
-                    several models check one another
-                  </In>{' '}
-                  and{' '}
-                  <In href="/works/multi-agent-systems/">
-                    each contribution can be attributed to the model that made
-                    it
-                  </In>
-                  .
+                  <strong>MICCAI</strong> reduce hallucination in models that
+                  read medical scans and write reports . I am now extending this
+                  work to 3D CT and MR, and to systems in which several models
+                  check one another and each contribution can be attributed to
+                  the model that made it .
                 </p>
                 <p>
                   I collaborate with{' '}
@@ -206,19 +194,10 @@ const Home = () => {
                 <p>
                   我近期发表于 <strong>ICLR</strong>、<strong>EMNLP</strong>、
                   <strong>ECCV</strong> 和 <strong>MICCAI</strong>{' '}
-                  的论文，致力于
-                  <In href="/works/grounding-reasoning/">
-                    减少阅读医学影像并撰写报告的模型所产生的幻觉
-                  </In>
-                  。目前我正将这些工作扩展到
-                  <In href="/works/grounding-reasoning/">三维 CT 与 MR</In>
-                  ，以及这样的系统：其中
-                  <In href="/works/multi-agent-systems/">多个模型相互核查</In>
-                  ，并且
-                  <In href="/works/multi-agent-systems/">
-                    每一份贡献都能归因于做出它的模型
-                  </In>
-                  。
+                  的论文，致力于 减少阅读医学影像并撰写报告的模型所产生的幻觉
+                  。目前我正将这些工作扩展到 三维 CT 与 MR
+                  ，以及这样的系统：其中 多个模型相互核查 ，并且
+                  每一份贡献都能归因于做出它的模型 。
                 </p>
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
@@ -279,8 +258,8 @@ const Home = () => {
           <T en="Research map" zh="研究图谱" />
           <small>
             <T
-              en={`${map.papers} papers and ${map.open} under review, ${map.from} to ${map.to}`}
-              zh={`${map.papers} 篇已发表、${map.open} 篇在审，${map.from}–${map.to}`}
+              en={`${map.papers} papers${map.open ? ` and ${map.open} under review` : ''}, ${map.from} to ${map.to}`}
+              zh={`${map.papers} 篇已发表${map.open ? `、${map.open} 篇在审` : ''}，${map.from}–${map.to}`}
             />
           </small>
         </h2>

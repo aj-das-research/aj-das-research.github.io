@@ -13,7 +13,7 @@ const Moved = ({ to }) => {
     router.replace(to + window.location.search)
   }, [router, to])
   return (
-    <Layout title={tr({ en: 'Projects', zh: '研究项目' })}>
+    <Layout title={tr({ en: 'Moved', zh: '页面已移动' })}>
       <p className="linked">
         <T en="This page has moved: " zh="本页已移至：" />
         <NextLink href={to}>{to}</NextLink>
