@@ -6,7 +6,6 @@ import {
   IoDocumentTextOutline,
   IoNewspaperOutline,
   IoBriefcaseOutline,
-  IoConstructOutline,
   IoCodeSlashOutline,
   IoMailOutline,
   IoGlobeOutline,
@@ -14,13 +13,15 @@ import {
 } from 'react-icons/io5'
 import Layout from '../components/layouts/article'
 import cv from '../lib/cv'
+import topics from '../lib/research-map'
+import projects from '../lib/projects'
 import zh from '../lib/cv-zh'
 import site from '../lib/site'
 import { useLang } from '../lib/i18n'
 
-// The CV sheet: a white A4 page in LaTeX type on a grey gutter, with the
-// section name in a left column. Layout and type follow the CV page of
-// Nils Lukas (nilslukas.github.io/cv.html). The sheet stays white in dark mode.
+// The CV sheet: a white A4 page in LaTeX type on a grey gutter. Sections run
+// the full width under a ruled heading, so no column is left empty; papers
+// keep a narrow venue chip on the left. The sheet stays white in dark mode.
 const FONT =
   'https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif'
 
@@ -30,10 +31,10 @@ const css = `
 @font-face{font-family:'Computer Modern Serif';font-weight:normal;font-style:italic;src:url('${FONT}/cmunti.woff') format('woff');font-display:swap;}
 @font-face{font-family:'Computer Modern Serif';font-weight:bold;font-style:italic;src:url('${FONT}/cmunbi.woff') format('woff');font-display:swap;}
 
-.cvp{--link:#2a4b8d;--ink:#1a1a1a;--muted:#5a5a5a;
+.cvp{--link:#2a4b8d;--ink:#1a1a1a;--muted:#5a5a5a;--rule:#c9d1dc;
   --cm:'Computer Modern Serif','Latin Modern Roman',Georgia,'Times New Roman',serif;
   --ui:'Inter','Helvetica Neue',Arial,sans-serif;
-  --label-w:92pt;--label-gap:12pt;--tag-w:60pt;--tag-gap:12pt;}
+  --tag-w:54pt;--tag-gap:8pt;}
 .cvp *{box-sizing:border-box;}
 
 /* Tools row: Full / 1 page switch and the PDF button */
@@ -55,42 +56,58 @@ const css = `
 .cv-btn:active{transform:translateY(1px);}
 
 /* The sheet */
-.cv{font-family:var(--cm);font-size:10pt;line-height:1.32;color:var(--ink);
-  width:210mm;max-width:100%;margin:0 auto 40px;padding:18mm 20mm;background:#fff;
+.cv{font-family:var(--cm);font-size:9.4pt;line-height:1.27;color:var(--ink);
+  width:210mm;max-width:100%;margin:0 auto 40px;padding:14mm 15mm;background:#fff;
   box-shadow:0 4px 24px rgba(20,30,45,.13);border-radius:2px;text-align:left;}
 .cv a{color:var(--link);text-decoration:none;}
 .cv a:hover{text-decoration:underline;}
 .cv strong,.cv b{font-weight:700;}
 
-.cv-head{text-align:center;margin-bottom:13pt;}
-.cv-head .name{font-size:21pt;font-weight:400;line-height:1.05;margin:0 0 2pt;}
-.cv-head .subtitle{font-size:10pt;margin:0;}
-.cv-head .contact{font-size:9.5pt;margin-top:1pt;}
-.cv-head .contact .ci{display:inline-block;vertical-align:-1.5px;margin-right:.18rem;color:#5a5a5a;}
-.cv-head .updated{font-size:8pt;color:var(--muted);margin-top:1pt;}
+.cv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+  border-bottom:1.1pt solid var(--ink);padding-bottom:5pt;margin-bottom:8pt;}
+.cv-head .name{font-size:22pt;font-weight:400;line-height:1.05;margin:0 0 2pt;}
+.cv-head .subtitle{font-size:1em;margin:0;}
+.cv-head .contact{font-size:.94em;line-height:1.36;text-align:right;white-space:nowrap;}
+.cv-head .contact .ci{display:inline-block;vertical-align:-1.5px;margin-right:.22rem;color:#5a5a5a;}
+.cv-head .updated{font-size:.8em;color:var(--muted);}
 
-.sec{position:relative;padding-left:calc(var(--label-w) + var(--label-gap));margin-bottom:9pt;scroll-margin-top:80px;}
-.sec-label{position:absolute;left:0;top:0;width:var(--label-w);font-weight:700;line-height:1.28;}
-.sec-ic{display:inline-block;margin-right:.34rem;vertical-align:-1.5px;color:#7a869a;}
+.sec{margin-bottom:7pt;scroll-margin-top:80px;}
+.sec-label{display:flex;align-items:center;gap:.45rem;margin:0 0 3pt;font-family:var(--cm);font-size:.88em;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--link);line-height:1.3;}
+.sec-label::after{content:'';flex:1;height:.6pt;background:var(--rule);}
+.sec-ic{display:inline-flex;color:#7a869a;}
 .sec-body{text-wrap:pretty;}
-.sec-note{font-size:7.5pt;color:var(--muted);line-height:1.3;margin-bottom:5pt;}
+.sec-note{font-size:.8em;color:var(--muted);line-height:1.3;margin-bottom:3pt;}
 
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;}
-.line .dt{white-space:nowrap;font-variant-numeric:tabular-nums;}
+.line .dt{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);}
 .hd{font-weight:700;}
-.sub{margin:.05rem 0 .45rem;}
-.cv ol.ol{margin:.1rem 0 0;padding-left:1.15rem;list-style:decimal;}
-.cv ol.ol li{margin:.06rem 0;}
-.cv ul.ul{list-style:none;margin:.08rem 0 .45rem;padding:0;}
-.cv ul.ul > li{position:relative;padding-left:.95rem;margin:.08rem 0;}
-.cv ul.ul > li::before{content:'\\25AA';position:absolute;left:0;top:-.04em;font-size:.62em;color:#333;line-height:1.9;}
+.sub{margin:0 0 .1rem;}
+.inline{color:#333;margin:0 0 .25rem;}
+.cv ul.ul{list-style:none;margin:.02rem 0 .28rem;padding:0;}
+.cv ul.ul > li{position:relative;padding-left:.9rem;margin:.02rem 0;}
+.cv ul.ul > li::before{content:'\\25AA';position:absolute;left:.1rem;top:-.04em;font-size:.62em;color:#555;line-height:1.9;}
+.cv ul.ul.two{columns:2;column-gap:1.4rem;}
+
+/* Research map: threads across, venue years down */
+.cvmap{display:grid;grid-template-columns:auto 1.5fr 1.2fr .95fr .7fr;column-gap:10pt;margin:4pt 0 1pt;
+  font-size:.9em;line-height:1.28;}
+.cvmap .th{font-weight:700;border-bottom:.9pt solid var(--link);padding-bottom:1.5pt;}
+.cvmap .th span{font-weight:400;color:var(--muted);margin-left:.3rem;font-size:.9em;}
+.cvmap .yr{color:var(--muted);font-variant-numeric:tabular-nums;padding:1.8pt 0;border-bottom:.5pt solid #e3e7ec;}
+.cvmap .cell{padding:1.8pt 0;border-bottom:.5pt solid #e3e7ec;}
+.cvmap .last{border-bottom:0;}
+.cvmap .dot{color:#9aa3af;margin:0 .28em;}
+.cvmap-note{font-size:.8em;color:var(--muted);margin-top:2.5pt;}
 
 .pub{display:grid;grid-template-columns:var(--tag-w) 1fr;column-gap:var(--tag-gap);
-  border-radius:4px;transition:background .12s;margin:0 -8px 4.5pt;padding:2px 8px;}
+  border-radius:4px;transition:background .12s;margin:0 -6px 2.6pt;padding:1px 6px;}
 .pub:hover{background:#f5f7f9;}
-.pub-meta{padding-top:1pt;}
+.pub-meta{padding-top:.6pt;}
 .pub-tag{display:inline-block;font-weight:700;font-size:7.5pt;line-height:1.35;padding:.05rem .3rem;
   border-radius:.28rem;white-space:nowrap;background:#eceff3;color:#33415a;letter-spacing:.01em;}
+.pub-tag.v-iclr{background:rgba(220,38,38,.13);color:#b91c1c;}
+.pub-tag.v-media,.pub-tag.v-front,.pub-tag.v-cmpb,.pub-tag.v-gie{background:#eceff3;color:#33415a;}
 .pub-tag.v-eacl{background:rgba(168,85,247,.16);color:#6b21a8;}
 .pub-tag.v-emnlp{background:rgba(20,184,166,.16);color:#0f766e;}
 .pub-tag.v-eccv{background:rgba(37,99,235,.16);color:#1d4ed8;}
@@ -98,21 +115,17 @@ const css = `
 .pub-tag.v-icassp{background:rgba(255,138,76,.18);color:#b85200;}
 .pub-tag.v-icpr{background:rgba(168,85,247,.16);color:#6b21a8;}
 .pub-tag.v-embc{background:rgba(234,179,8,.18);color:#854d0e;}
-.pub-venue{color:#59626d;font-size:.9em;line-height:1.3;}
+.pub-venue{color:#59626d;}
 .pub-note{font-weight:700;color:#7a4b00;white-space:nowrap;}
 .pub-order{color:var(--muted);font-size:.92em;}
 .pub-title{color:var(--link);hyphens:manual;}
-.pub-links{margin-top:2.5pt;font-family:var(--ui);font-size:7.5pt;display:flex;flex-wrap:wrap;gap:.3rem;}
+.pub-links{margin:1.5pt 0 1pt;font-family:var(--ui);font-size:7.5pt;display:flex;flex-wrap:wrap;gap:.3rem;}
 .pub-links a{display:inline-flex;align-items:center;text-decoration:none;color:var(--link);
   border:1px solid #cdd6e0;border-radius:.28rem;padding:.02rem .34rem;line-height:1.5;transition:background .12s,color .12s;}
 .pub-links a:hover{background:var(--link);color:#fff;border-color:var(--link);text-decoration:none;}
 
 /* One-page view: the same sheet, cut to fit a single A4 page */
-.cv.cv-one{height:297mm;overflow:hidden;padding:11mm 17mm;font-size:8.8pt;line-height:1.24;--tag-w:58pt;--label-w:80pt;}
-.cv.cv-one .cv-head{margin-bottom:8pt;}
-.cv.cv-one .sec{margin-bottom:6pt;}
-.cv.cv-one .pub{margin-bottom:3.5pt;}
-.cv.cv-one ul.ul{margin-bottom:.25rem;}
+.cv.cv-one{height:297mm;overflow:hidden;padding:10mm 14mm;font-size:9.15pt;line-height:1.26;}
 @media screen and (max-width:900px){.cv.cv-one{height:auto;overflow:visible;}}
 /* (legacy image view) */
 .cv-short{width:210mm;max-width:100%;margin:0 auto;}
@@ -131,12 +144,17 @@ const css = `
 @media (max-width:1180px){.cv-toc{display:none;}}
 
 @media screen and (max-width:640px){
-  .cvp{--label-w:0pt;--label-gap:0pt;--tag-w:0pt;--tag-gap:0pt;}
+  .cvp{--tag-w:0pt;--tag-gap:0pt;}
   .cv{padding:18px 16px;border-radius:0;}
-  .sec{padding-left:0;}
-  .sec-label{position:static;width:auto;font-size:1.05rem;border-bottom:.5px solid #e2e2e2;padding-bottom:.12rem;margin-bottom:.3rem;}
+  .cv-head{display:block;}
+  .cv-head .contact{text-align:left;white-space:normal;margin-top:4pt;}
   .pub{grid-template-columns:1fr;}
-  .pub-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;margin-bottom:.1rem;}
+  .cv ul.ul.two{columns:1;}
+  .cvmap{display:block;}
+  .cvmap .yr{display:none;}
+  .cvmap .th{margin-top:5pt;}
+  .cvmap .cell{border:0;padding:1pt 0;}
+  .cvmap .cell:empty{display:none;}
   }
 @media print{
   html,body,main{background:#fff !important;}
@@ -145,8 +163,8 @@ const css = `
   main{min-height:0 !important;padding:0 !important;}
   main > .chakra-container{padding:0 !important;margin:0 !important;max-width:none !important;width:100% !important;}
   .cv{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
-  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:11mm 17mm;}
-  .pub{margin:0 0 6pt;padding:0;}
+  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:10mm 14mm;}
+  .pub{margin:0 0 2.6pt;padding:0;}
   .pub,.line{break-inside:avoid;}
   .sec-label{break-after:avoid;}
   .cv a{color:var(--link);}
@@ -155,12 +173,68 @@ const css = `
 
 const Sec = ({ id, icon, label, children }) => (
   <section className="sec" id={id}>
-    <div className="sec-label">
+    <h2 className="sec-label">
       <span className="sec-ic">{icon}</span>
       {label}
-    </div>
+    </h2>
     <div className="sec-body">{children}</div>
   </section>
+)
+
+// The research map of the website in compact form: one column per thread,
+// one row per venue year, read from the same data (lib/research-map.js).
+const TOP = /^(ICLR|NeurIPS|ICML|CVPR|ICCV|ECCV|ACL|EMNLP)\b/
+const venueOf = {}
+projects.forEach(pr =>
+  pr.work.forEach(x => {
+    venueOf[typeof x.name === 'string' ? x.name : x.name.en] = x.venue || ''
+  })
+)
+const mapYears = [
+  ...new Set(topics.flatMap(t => t.papers.map(p => p.year)))
+].sort((a, b) => b - a)
+
+const CvMap = ({ lang, L }) => (
+  <>
+    <div className="cvmap" style={{ '--cols': topics.length }}>
+      <div className="th" />
+      {topics.map(t => (
+        <div className="th" key={t.name.en}>
+          {t.name[lang] || t.name.en}
+          <span>{t.papers.length}</span>
+        </div>
+      ))}
+      {mapYears.map((y, yi) => {
+        const last = yi === mapYears.length - 1 ? ' last' : ''
+        return [
+          <div className={'yr' + last} key={y}>
+            {y}
+          </div>,
+          ...topics.map(t => (
+            <div className={'cell' + last} key={t.name.en + y}>
+              {t.papers
+                .filter(p => p.year === y)
+                .map((p, i) => (
+                  <span key={p.name}>
+                    {i > 0 && <span className="dot">·</span>}
+                    {TOP.test(venueOf[p.ref || p.name]) ? (
+                      <strong>{p.name}</strong>
+                    ) : (
+                      p.name
+                    )}
+                  </span>
+                ))}
+            </div>
+          ))
+        ]
+      })}
+    </div>
+    <div className="cvmap-note">
+      {L(
+        'Research map: published and accepted papers by thread and venue year. Bold: CORE A* conference.'
+      )}
+    </div>
+  </>
 )
 
 const Ext = ({ href, children, ...rest }) => (
@@ -197,23 +271,23 @@ const Pubs = ({ items, links: showLinks, L }) =>
             <span className="pub-title">{p.title}</span>
           )}
           <div>
-            <Authors authors={p.authors} />
-          </div>
-          <div className="pub-venue">
-            {p.venue}
-            {p.note && (
-              <>
-                {'\u00A0· '}
-                {L(p.note)}
-              </>
-            )}
-            {p.authors.includes(site.name + '*') && (
-              <>
-                {'\u00A0· '}
-                <span className="pub-note">{L('Co-first author')}</span>
-              </>
-            )}
-            {p.order && <span className="pub-order"> · {L(p.order)}</span>}
+            <Authors authors={p.authors} />.{' '}
+            <span className="pub-venue">
+              {p.venue}
+              {p.note && (
+                <>
+                  {'\u00A0· '}
+                  {L(p.note)}
+                </>
+              )}
+              {p.authors.includes(site.name + '*') && (
+                <>
+                  {'\u00A0· '}
+                  <span className="pub-note">{L('Co-first author')}</span>
+                </>
+              )}
+              {p.order && <span className="pub-order"> · {L(p.order)}</span>}
+            </span>
           </div>
           {showLinks && p.links && (
             <div className="pub-links">
@@ -229,25 +303,31 @@ const Pubs = ({ items, links: showLinks, L }) =>
     )
   })
 
-const Entries = ({ items, first, L }) =>
-  items.map(e => (
-    <div key={e.title + e.place}>
-      <div className="line">
-        <span>
-          <span className="hd">{L(e.title)}</span>,{' '}
-          {e.href ? <Ext href={e.href}>{L(e.place)}</Ext> : L(e.place)}
-        </span>
-        <span className="dt">{L(e.date)}</span>
-      </div>
-      {e.notes && (
-        <ul className="ul">
-          {(first ? e.notes.slice(0, 1) : e.notes).map(n => (
-            <li key={n}>{L(n)}</li>
+const Entries = ({ items, first, inline, two, L }) =>
+  items.map(e => {
+    const notes = e.notes && (first ? e.notes.slice(0, 2) : e.notes)
+    return (
+      <div key={e.title + e.place}>
+        <div className="line">
+          <span>
+            <span className="hd">{L(e.title)}</span>,{' '}
+            {e.href ? <Ext href={e.href}>{L(e.place)}</Ext> : L(e.place)}
+          </span>
+          <span className="dt">{L(e.date)}</span>
+        </div>
+        {notes &&
+          (inline ? (
+            <div className="inline">{notes.map(n => L(n)).join(' · ')}</div>
+          ) : (
+            <ul className={two && notes.length > 1 ? 'ul two' : 'ul'}>
+              {notes.map(n => (
+                <li key={n}>{L(n)}</li>
+              ))}
+            </ul>
           ))}
-        </ul>
-      )}
-    </div>
-  ))
+      </div>
+    )
+  })
 
 const sections = [
   ['research-interests', 'Research'],
@@ -255,7 +335,6 @@ const sections = [
   ['conference-publications', 'Conference'],
   ['journal-publications', 'Journal'],
   ['experience', 'Experience'],
-  ['tools', 'Tools'],
   ['skills', 'Skills']
 ]
 
@@ -301,7 +380,7 @@ const CV = () => {
       <style
         dangerouslySetInnerHTML={{
           __html: full
-            ? '@page{size:A4;margin:15mm 18mm;}'
+            ? '@page{size:A4;margin:12mm 14mm;}'
             : '@page{size:A4;margin:0;}'
         }}
       />
@@ -350,48 +429,44 @@ const CV = () => {
 
         <div className={full ? 'cv' : 'cv cv-one'}>
           <header className="cv-head">
-            <div className="name">{site.name}</div>
-            <div className="subtitle">
-              {cv.headline[lang] || cv.headline.en}
+            <div>
+              <div className="name">{site.name}</div>
+              <div className="subtitle">
+                {cv.headline[lang] || cv.headline.en}
+              </div>
             </div>
             <div className="contact">
-              <span className="ci">
-                <IoMailOutline size={11} />
-              </span>
-              <a href={`mailto:${site.email}`}>{site.email}</a> •{' '}
-              <span className="ci">
-                <IoGlobeOutline size={11} />
-              </span>
-              <a href={site.url}>{site.url.replace('https://', '')}</a> •{' '}
-              <span className="ci">
-                <IoSchoolOutline size={11} />
-              </span>
-              <Ext href={site.links.scholar}>Google Scholar</Ext>
-            </div>
-            {full && (
-              <div className="updated">
-                {L('Updated on')} {cv.updated[lang] || cv.updated.en}
+              <div>
+                <span className="ci">
+                  <IoMailOutline size={11} />
+                </span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
-            )}
+              <div>
+                <span className="ci">
+                  <IoGlobeOutline size={11} />
+                </span>
+                <a href={site.url}>{site.url.replace('https://', '')}</a>
+                {' • '}
+                <Ext href={site.links.scholar}>Google Scholar</Ext>
+              </div>
+              {full && (
+                <div className="updated">
+                  {L('Updated on')} {cv.updated[lang] || cv.updated.en}
+                </div>
+              )}
+            </div>
           </header>
 
           <Sec
             id="research-interests"
             icon={<IoBulbOutline size={12} />}
-            label={L('Research Interests')}
+            label={L('Research')}
           >
-            {full && <div>{L(cv.interests.lead)}</div>}
-            {full ? (
-              <ol className="ol">
-                {cv.interests.items.map(it => (
-                  <li key={it.name}>
-                    <strong>{L(it.name)}</strong>: {L(it.text)}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div>{L(cv.interests.lead)}</div>
-            )}
+            <div>
+              {L(cv.interests.lead)} {L(cv.interests.more)}
+            </div>
+            <CvMap lang={lang} L={L} />
           </Sec>
 
           <Sec
@@ -399,7 +474,7 @@ const CV = () => {
             icon={<IoSchoolOutline size={12} />}
             label={L('Education')}
           >
-            <Entries items={cv.education} L={L} />
+            <Entries items={cv.education} inline L={L} />
           </Sec>
 
           <Sec
@@ -413,7 +488,15 @@ const CV = () => {
               {L('* denotes equal contribution.')}
               {!full && ` ${L(cv.counts)}`}
             </div>
-            <Pubs items={keep(cv.conference)} links={full} L={L} />
+            <Pubs
+              items={
+                full
+                  ? cv.conference
+                  : cv.conference.filter(p => p.tier === 'A*')
+              }
+              links={full}
+              L={L}
+            />
           </Sec>
 
           {full && (
@@ -433,30 +516,11 @@ const CV = () => {
           >
             <Entries items={keep(cv.experience)} first={!full} L={L} />
             {full && (
-              <>
-                <div className="hd">{L('Research collaborations')}</div>
-                <ul className="ul">
-                  {cv.collaborations.map(c => (
-                    <li key={c}>{L(c)}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </Sec>
-
-          <Sec
-            id="tools"
-            icon={<IoConstructOutline size={12} />}
-            label={L('Open-Source Tools')}
-          >
-            {keep(cv.tools).map(t => (
-              <div className={full ? 'sub' : undefined} key={t.name}>
-                <Ext href={t.href} className="hd">
-                  {t.name}
-                </Ext>
-                : {L(full ? t.text : t.brief)}
+              <div>
+                <span className="hd">{L('Research collaborations')}:</span>{' '}
+                {cv.collaborations.map(c => L(c)).join('; ')}
               </div>
-            ))}
+            )}
           </Sec>
 
           <Sec
@@ -469,6 +533,18 @@ const CV = () => {
                 <span className="hd">{L(s.name)}:</span> {L(s.text)}
               </div>
             ))}
+            {full && (
+              <div>
+                <span className="hd">{L('Open-source tools')}:</span>{' '}
+                {cv.tools.map((t, i) => (
+                  <span key={t.name}>
+                    {i > 0 && ', '}
+                    <Ext href={t.href}>{t.name}</Ext>
+                  </span>
+                ))}{' '}
+                (github.com/aj-das-research)
+              </div>
+            )}
           </Sec>
         </div>
       </div>

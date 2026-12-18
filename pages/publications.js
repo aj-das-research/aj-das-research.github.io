@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { IoSchool } from 'react-icons/io5'
 import Layout from '../components/layouts/article'
 import Publication from '../components/publication'
@@ -8,6 +9,8 @@ import { T, useTr } from '../lib/i18n'
 
 const Publications = () => {
   const tr = useTr()
+  // The venue chips filter the list; null shows every paper.
+  const [venue, setVenue] = useState(null)
   // Every paper is listed: conference papers first, then journals, newest first.
   const year = p => Number((p.venue.match(/\d{4}/) || [0])[0])
   const byYear = (a, b) => year(b) - year(a)
@@ -23,7 +26,9 @@ const Publications = () => {
     return Object.entries(venues).sort((a, b) => b[1] - a[1])
   }
   // One list, newest first; within a year, conference papers come first.
+  const venueOf = p => p.venue.replace(/\s*\d{4}.*/, '')
   const all = [...conference, ...journal].sort(byYear)
+  const shown = venue ? all.filter(p => venueOf(p) === venue) : all
 
   return (
     <Layout title={tr({ en: 'Publications', zh: '论文' })}>
@@ -51,12 +56,26 @@ const Publications = () => {
 
       <div className="venue-summary">
         <span className="label">
-          <T en="Publications by venue:" zh="按会议统计：" />
+          <T en="Filter by venue:" zh="按会议筛选：" />
         </span>
+        <button
+          type="button"
+          className={venue ? 'chip' : 'chip on'}
+          aria-pressed={!venue}
+          onClick={() => setVenue(null)}
+        >
+          <T en="All" zh="全部" /> ×{all.length}
+        </button>
         {[...count(conference), ...count(journal)].map(([v, n]) => (
-          <span className="chip" key={v}>
+          <button
+            type="button"
+            className={venue === v ? 'chip on' : 'chip'}
+            aria-pressed={venue === v}
+            key={v}
+            onClick={() => setVenue(venue === v ? null : v)}
+          >
             {v} ×{n}
-          </span>
+          </button>
         ))}
       </div>
       <p
@@ -83,11 +102,11 @@ const Publications = () => {
         .
       </p>
 
-      {all.map((p, i) => (
+      {shown.map((p, i) => (
         <Publication
           key={p.title}
           p={p}
-          showYear={i === 0 || year(all[i - 1]) !== year(p)}
+          showYear={i === 0 || year(shown[i - 1]) !== year(p)}
         />
       ))}
     </Layout>

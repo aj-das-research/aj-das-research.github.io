@@ -163,10 +163,10 @@ const Home = () => {
                   My recent papers at <strong>ICLR</strong>,{' '}
                   <strong>EMNLP</strong>, <strong>ECCV</strong> and{' '}
                   <strong>MICCAI</strong> reduce hallucination in models that
-                  read medical scans and write reports . I am now extending this
+                  read medical scans and write reports. I am now extending this
                   work to 3D CT and MR, and to systems in which several models
                   check one another and each contribution can be attributed to
-                  the model that made it .
+                  the model that made it.
                 </p>
                 <p>
                   I collaborate with{' '}

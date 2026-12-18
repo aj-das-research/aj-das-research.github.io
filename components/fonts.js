@@ -76,6 +76,17 @@ const css = `
 .chip{display:inline-block;padding:.06em .5em;border:1px solid #D2DADC;border-radius:5px;background:#EAF4FC;
   color:#0A4480;font-size:.78em;font-weight:600;line-height:1.5;letter-spacing:.01em;white-space:nowrap;}
 .chip.mark{background:#E3F2FD;border-color:#B5DCF8;color:#0B559F;}
+/* Venue names in the news stand out: bold italic on a stronger tint. */
+.news-item .chip{font-weight:700;font-style:italic;background:#D6E9FB;border-color:#8FC3F0;color:#083A70;}
+.news-item .chip.mark{font-style:normal;font-weight:600;background:#E3F2FD;border-color:#B5DCF8;color:#0B559F;}
+.news-papers{list-style:none;margin:.25rem 0 .1rem;padding:0;}
+.news-papers li{position:relative;padding-left:.95rem;margin:.12rem 0;font-style:italic;line-height:1.45;}
+.news-papers li::before{content:'';position:absolute;left:.15rem;top:.62em;width:5px;height:5px;border-radius:50%;background:#0B559F;}
+/* Venue filter on the Publications page */
+.venue-summary button.chip{cursor:pointer;font-family:inherit;transition:background .12s,color .12s,border-color .12s;}
+.venue-summary button.chip:hover{border-color:#0B559F;}
+.venue-summary button.chip.on{background:#0B559F;border-color:#0B559F;color:#FAFAF8;}
+.venue-summary button.chip:focus-visible{outline:2px solid #1A6BB8;outline-offset:2px;}
 @media (max-width:700px){.about-grid{grid-template-columns:1fr;}.profile img{max-width:220px;}}
 
 .info a,.contact a,.news-item a,.pub-row a,.venue-summary a,.linked a{color:#0B559F;text-decoration:none;text-underline-offset:2px;}
@@ -127,7 +138,11 @@ const css = `
 .startup-head{display:grid;grid-template-columns:1fr 200px;gap:2rem;align-items:center;margin-bottom:1.8rem;}
 .startup-head img{width:100%;display:block;border-radius:8px;border:1px solid #E2E7E8;}
 .startup-head .page-lead{color:#232A2E;font-size:1rem;}
-.startup-note{font-size:.8rem;color:#5A6468;margin:.7rem 0 0;max-width:46ch;}
+.startup-head .page-lead{margin-bottom:.8rem;}
+.startup-products{list-style:none;margin:0;padding:0;font-size:.94rem;line-height:1.55;color:#232A2E;}
+.startup-products li{position:relative;padding-left:.95rem;margin:.2rem 0;}
+.startup-products li::before{content:'';position:absolute;left:.1rem;top:.62em;width:5px;height:5px;border-radius:50%;background:#0B559F;}
+.startup-note{font-size:.82rem;color:#5A6468;margin:.8rem 0 0;}
 @media (max-width:640px){.startup-head{grid-template-columns:1fr;}.startup-head img{max-width:200px;}}
 
 /* Research map */
