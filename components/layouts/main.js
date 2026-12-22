@@ -31,8 +31,7 @@ const Main = ({ children, router }) => {
 
       <Container maxW={sheet ? '900px' : '840px'} w="90%" px={0} pt="98px">
         {children}
-        {/* The Startup page is a single short block and ends without the footer. */}
-        {!['/startup', '/works/medos'].includes(router.pathname) && <Footer />}
+        <Footer />
       </Container>
     </Box>
   )

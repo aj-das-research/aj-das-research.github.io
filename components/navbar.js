@@ -6,7 +6,6 @@ import site from '../lib/site'
 const items = [
   { href: '/', en: 'About', zh: '关于' },
   { href: '/publications/', en: 'Publications', zh: '论文' },
-  { href: '/startup/', en: 'Startup', zh: '创业', startup: true },
   { href: '/cv/', en: 'CV', zh: '简历' }
 ]
 
@@ -30,11 +29,7 @@ const Navbar = ({ path }) => {
               href={it.href}
               scroll={false}
               onClick={() => setOpen(false)}
-              className={
-                'nl' +
-                (it.startup ? ' startup' : '') +
-                (isActive(it.href) ? ' active' : '')
-              }
+              className={'nl' + (isActive(it.href) ? ' active' : '')}
             >
               {tr(it)}
             </NextLink>

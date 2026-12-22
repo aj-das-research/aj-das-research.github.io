@@ -15,9 +15,6 @@ const css = `
 .site-nav .nl.active{color:#0B559F;}
 .site-nav .nl.active::after{content:'';position:absolute;left:.65rem;right:.65rem;bottom:.12rem;height:1.5px;
   background:#1A6BB8;border-radius:2px;}
-.site-nav .nl.startup{color:#00509F;}
-.site-nav .nl.startup:hover{color:#006AD6;background:#EAF2FC;}
-.site-nav .nl.startup.active::after{background:#006AD6;}
 .site-nav .lang{display:inline-grid;grid-template-columns:1fr 1fr;background:#E9EEEF;border-radius:999px;
   padding:3px;margin-left:.5rem;font-size:.75rem;font-weight:600;}
 .site-nav .lang button{border:0;background:none;cursor:pointer;font:inherit;color:#485256;padding:.2rem .6rem;
@@ -135,15 +132,6 @@ const css = `
 @keyframes figflow{to{stroke-dashoffset:-20;}}
 @media (max-width:600px){.brief{grid-template-columns:1fr;gap:.1rem;}.brief dd{margin-bottom:.5rem;}}
 
-.startup-head{display:grid;grid-template-columns:1fr 200px;gap:2rem;align-items:center;margin-bottom:1.8rem;}
-.startup-head img{width:100%;display:block;border-radius:8px;border:1px solid #E2E7E8;}
-.startup-head .page-lead{color:#232A2E;font-size:1rem;}
-.startup-head .page-lead{margin-bottom:.8rem;}
-.startup-products{list-style:none;margin:0;padding:0;font-size:.94rem;line-height:1.55;color:#232A2E;}
-.startup-products li{position:relative;padding-left:.95rem;margin:.2rem 0;}
-.startup-products li::before{content:'';position:absolute;left:.1rem;top:.62em;width:5px;height:5px;border-radius:50%;background:#0B559F;}
-.startup-note{font-size:.82rem;color:#5A6468;margin:.8rem 0 0;}
-@media (max-width:640px){.startup-head{grid-template-columns:1fr;}.startup-head img{max-width:200px;}}
 
 /* Research map */
 .rmap{margin-top:.4rem;position:relative;}

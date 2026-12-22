@@ -1,2 +1,6 @@
-// MedOS now lives on the Startup page; this path is kept so old links work.
-export { default } from '../startup'
+import Moved from '../../components/moved'
+
+// The Startup page was removed; old links go to the home page.
+const Page = () => <Moved to="/" />
+
+export default Page

@@ -169,7 +169,7 @@ const Home = () => {
                   <A href={rajpurkar}>Prof. Pranav Rajpurkar</A> (Harvard
                   Medical School) and <A href={zhou}>Prof. Zongwei Zhou</A>{' '}
                   (Johns Hopkins University), and co-founded{' '}
-                  <In href="/startup/">MedOS Limited</In>, which builds AI for
+                  <A href={medos}>MedOS Limited</A>, which builds AI for
                   clinical workflows.
                 </p>
               </>
@@ -194,7 +194,7 @@ const Home = () => {
                 <p>
                   我与哈佛医学院的 <A href={rajpurkar}>Pranav Rajpurkar 教授</A>
                   和约翰斯·霍普金斯大学的 <A href={zhou}>Zongwei Zhou 教授</A>
-                  合作，并联合创立了 <In href="/startup/">MedOS Limited</In>
+                  合作，并联合创立了 <A href={medos}>MedOS Limited</A>
                   ，为临床工作流程构建 AI。
                 </p>
               </>
