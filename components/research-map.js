@@ -27,7 +27,7 @@ const noteOf = p => p.brief || p.note || workText[p.ref || p.name]
 // "ICLR 2027" -> "ICLR’27", "Medical Image Analysis, 2026" -> "MedIA’26"
 const JOURNAL = {
   'Medical Image Analysis': 'MedIA',
-  'Frontiers in Medicine': 'Front. Med.',
+  'Frontiers in Medicine': 'FrontMed',
   'Computer Methods and Programs in Biomedicine': 'CMPB',
   'Gastrointestinal Endoscopy': 'GIE'
 }
@@ -45,6 +45,8 @@ const splitTitle = p => {
   const m = (p.title || p.name).match(/^(.*) \(([^()]*)\)$/)
   return m ? [m[1], m[2]] : [p.title || p.name, null]
 }
+// The venue shown in brackets after a paper's short name on the map.
+const venueTag = p => shortVenue(splitTitle(p)[1])
 // Links work both ways.
 const linked = {}
 topics.forEach(t =>
@@ -318,7 +320,9 @@ const ResearchMap = () => {
                           {p.name}
                         </span>
                       )}
-                      {p.what && <span className="what">{p.what}</span>}
+                      {venueTag(p) && (
+                        <span className="what">[{venueTag(p)}]</span>
+                      )}
                     </li>
                   ))}
               </ul>

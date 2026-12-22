@@ -157,11 +157,11 @@ const css = `
 .rmap-topic p{font-size:.76rem;line-height:1.4;color:#5A6468;margin:.15rem 0 0;}
 .rmap-year{font-size:.8rem;color:#646E73;border-top:1px solid #E2E7E8;padding-top:.45rem;font-variant-numeric:tabular-nums;}
 .rmap-cell{border-top:1px solid #E2E7E8;list-style:none;margin:0;padding:.3rem 0 .45rem;min-height:2rem;}
-.rmap-cell li{padding:.1rem .25rem .1rem var(--pad);font-size:.77rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rmap-cell li{padding:.1rem .25rem .1rem var(--pad);font-size:.75rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rmap-cell .at{display:inline-block;width:0;height:.6em;vertical-align:middle;}
 .rmap-cell a,.rmap-cell .nm{color:#131A1D;font-weight:500;text-decoration:none;}
 .rmap-cell a:hover{color:#0B559F;text-decoration:underline;}
-.rmap-cell .what{color:#5A6468;margin-left:.3rem;font-size:.7rem;}
+.rmap-cell .what{color:#5A6468;margin-left:.22rem;font-size:.64rem;}
 .rmap-cell li{cursor:default;transition:opacity .15s ease;outline:none;}
 .rmap.has-hover .rmap-cell li:not(.is-on){opacity:.28;}
 .rmap-cell li.is-self a,.rmap-cell li.is-self .nm{color:#0B559F;font-weight:600;}

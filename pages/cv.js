@@ -57,7 +57,7 @@ const css = `
 .cv-btn:active{transform:translateY(1px);}
 
 /* The sheet */
-.cv{font-family:var(--cm);font-size:9.3pt;line-height:1.26;color:var(--ink);
+.cv{font-family:var(--cm);font-size:9.15pt;line-height:1.24;color:var(--ink);
   width:210mm;max-width:100%;margin:0 auto 40px;padding:14mm 15mm;background:#fff;
   box-shadow:0 4px 24px rgba(20,30,45,.13);border-radius:2px;text-align:left;}
 .cv a{color:var(--link);text-decoration:none;}
@@ -109,6 +109,7 @@ const css = `
   border-radius:.28rem;white-space:nowrap;background:#eceff3;color:#33415a;letter-spacing:.01em;}
 .pub-tag.v-iclr{background:rgba(220,38,38,.13);color:#b91c1c;}
 .pub-tag.v-media,.pub-tag.v-front,.pub-tag.v-cmpb,.pub-tag.v-gie{background:#eceff3;color:#33415a;}
+.pub-tag.v-aamas{background:rgba(236,72,153,.15);color:#9d174d;}
 .pub-tag.v-eacl{background:rgba(168,85,247,.16);color:#6b21a8;}
 .pub-tag.v-emnlp{background:rgba(20,184,166,.16);color:#0f766e;}
 .pub-tag.v-eccv{background:rgba(37,99,235,.16);color:#1d4ed8;}
@@ -126,8 +127,8 @@ const css = `
 .pub-links a:hover{background:var(--link);color:#fff;border-color:var(--link);text-decoration:none;}
 
 /* One-page view: the same sheet, cut to fit a single A4 page */
-.cv.cv-one{height:297mm;overflow:hidden;padding:9mm 14mm;font-size:8.9pt;line-height:1.24;}
-.cv.cv-one .sec{margin-bottom:5pt;}
+.cv.cv-one{height:297mm;overflow:hidden;padding:7.5mm 14mm;font-size:8.55pt;line-height:1.2;}
+.cv.cv-one .sec{margin-bottom:4pt;}
 .cv.cv-one .cv-head{margin-bottom:6pt;}
 @media screen and (max-width:900px){.cv.cv-one{height:auto;overflow:visible;}}
 /* (legacy image view) */
@@ -166,7 +167,7 @@ const css = `
   main{min-height:0 !important;padding:0 !important;}
   main > .chakra-container{padding:0 !important;margin:0 !important;max-width:none !important;width:100% !important;}
   .cv{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;}
-  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:9mm 14mm;}
+  .cv.cv-one{width:210mm;height:auto;overflow:visible;padding:7.5mm 14mm;}
   .pub{margin:0 0 2.6pt;padding:0;}
   .pub,.line{break-inside:avoid;}
   .sec-label{break-after:avoid;}
@@ -186,7 +187,7 @@ const Sec = ({ id, icon, label, children }) => (
 
 // The research map of the website in compact form: one column per thread,
 // one row per venue year, read from the same data (lib/research-map.js).
-const TOP = /^(ICLR|NeurIPS|ICML|CVPR|ICCV|ECCV|ACL|EMNLP)\b/
+const TOP = /^(ICLR|NeurIPS|ICML|CVPR|ICCV|ECCV|ACL|EMNLP|AAMAS)\b/
 const venueOf = {}
 projects.forEach(pr =>
   pr.work.forEach(x => {
