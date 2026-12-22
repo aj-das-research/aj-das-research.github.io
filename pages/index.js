@@ -30,12 +30,6 @@ const A = ({ href, children }) => (
   </a>
 )
 
-const In = ({ href, children }) => (
-  <NextLink href={href} scroll={false}>
-    {children}
-  </NextLink>
-)
-
 // Newest first: [years, role (en, zh), place]. Kept to five rows; the full
 // history is on the CV page.
 const career = [
